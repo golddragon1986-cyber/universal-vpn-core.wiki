@@ -11,6 +11,7 @@
 
 - [Подписки и соединения](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Подписки-и-соединения)
 - [Клиенты и DNS](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Клиенты-и-DNS)
+- [Сеть VETH · тестовая сборка](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сеть-VETH)
 - [Сценарии](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сценарии)
   - [Всё через VPN](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сценарии#all)
   - [Выборочно по спискам](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сценарии#blocked)

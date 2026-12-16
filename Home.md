@@ -20,6 +20,7 @@
 | Пройти мастер от проверки RouterOS до первого запроса | [Быстрая настройка за семь шагов](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Быстрая-настройка) |
 | Подключить подписку, ссылку или файл VPN | [Подписки и соединения](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Подписки-и-соединения) |
 | Отправить через VPN только ноутбук или оставить телевизор на обычном интернете | [Клиенты и DNS](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Клиенты-и-DNS) |
+| Изменить IP-адрес, маску или шлюз контейнера | [Сеть VETH](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сеть-VETH) · тестовая сборка `0.76b-veth1` |
 | Понять, почему конкретный сайт открылся через этот сервер | [Правила, журнал и собственные исключения](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Проверка-маршрута) |
 | Сохранить настройки перед переустановкой | [Резервная копия и восстановление](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Резервная-копия) |
 | Устранить ошибку установки, вернуть интернет или удалить контейнер | [Диагностика](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Диагностика) · [Отключение и удаление](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Отключение-и-удаление) |
@@ -34,6 +35,6 @@
 
 ## О примерах и версии
 
-Скриншоты сняты с интерфейса [0.76b](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/tag/v0.76b) на учебных данных. Адреса подписок, результаты проверок, состав списков и графики иллюстративные. Подставляйте адрес своего роутера и данные своего провайдера.
+Основное руководство и скриншоты относятся к [0.76b](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/tag/v0.76b). [Изменение сети VETH](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сеть-VETH) показано отдельно на тестовой сборке `0.76b-veth1`. На снимках экрана использованы учебные данные. Подставляйте адрес своего роутера и данные своего провайдера.
 
 [Файлы релиза](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/tag/v0.76b) · [Контрольные суммы](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.76b/SHA256SUMS) · [Инструкция из комплекта](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.76b/version/0.76b/universal-vpn/README.md)
