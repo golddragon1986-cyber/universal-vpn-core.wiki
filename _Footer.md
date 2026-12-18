@@ -1,3 +1,3 @@
-[Оглавление](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Home) · [Мастер настройки](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Быстрая-настройка) · [Проверка маршрута](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Проверка-маршрута) · [Восстановление доступа](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Отключение-и-удаление#disable)
+[Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Home) · [English](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [0.8b](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/tag/v0.8b)
 
-*UvpnC 0.77b · Данные на скриншотах учебные. Используйте адреса своей сети.*
+*Данные на скриншотах учебные. Screenshots use sample data.*

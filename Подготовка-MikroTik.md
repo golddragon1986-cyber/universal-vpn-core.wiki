@@ -1,18 +1,20 @@
-# Подготовка MikroTik к установке UvpnC 0.77b
+**Русский** · [English](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik)　|　[Оглавление](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Home)
+
+# Подготовка MikroTik к установке UvpnC 0.8b
 
 [Главная](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Home) · [Автоматическая установка](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка) · [Ручная установка](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Ручная-установка)
 
-Скрипты 0.77b рассчитаны на **RouterOS 7.25.x** и архитектуры `arm` и `arm64`. Работайте через WinBox из доверенной локальной сети. Заранее предусмотрите перерыв связи и физический доступ к роутеру.
+Скрипты 0.8b рассчитаны на **RouterOS 7.25.x** и архитектуры `arm` и `arm64`. Работайте через WinBox из доверенной локальной сети. Заранее предусмотрите перерыв связи и физический доступ к роутеру.
 
 > **Перед установкой**
 >
-> Для перехода с любой предыдущей версии, включая 0.76b, нужна **чистая установка**. До удаления старого контейнера сохраните его настройки. Сначала пройдите проверки в разделах 2–4 и убедитесь, что новый образ подходит. Старый том `/etc/mihomo` к 0.77b подключать нельзя.
+> Эта страница для новой установки. Если работает штатная 0.77b, сначала выберите [обновление без переустановки](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Обновление). Для более ранних и нестандартных версий подготовьте чистую установку. Сначала пройдите проверки в разделах 2–4.
 
 ## 1. Сохраните рабочие настройки
 
-1. В WinBox откройте **Files → Backup**, задайте имя, например `before-uvpnc-077`, и пароль шифрования. Скачайте файл `.backup` на компьютер. Запишите версию RouterOS и сохраните пароль отдельно. [Инструкция MikroTik по резервному копированию](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/).
+1. В WinBox откройте **Files → Backup**, задайте имя, например `before-uvpnc-08`, и пароль шифрования. Скачайте файл `.backup` на компьютер. Запишите версию RouterOS и сохраните пароль отдельно. [Инструкция MikroTik по резервному копированию](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/).
 2. Если UvpnC уже установлен, отдельно сохраните [копию панели](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Резервная-копия), прежний TAR и скрипты. В панели Rust выберите **Переносимая, с паролем**. Копия для текущего тома зависит от ключа на этом томе. Запишите адреса подписок, сценарии, правила, DNS и назначения клиентов. Храните эти сведения в защищённом месте.
-3. До запуска нового установщика удалите прежнюю установку скриптом **её версии**. Сверьтесь с инструкцией для [0.76b](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.77b/version/0.76b/universal-vpn/README.md) или [0.75b](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.77b/version/0.75b/universal-vpn/README.md). [Порядок перехода](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Отключение-и-удаление#migration).
+3. Только если выбрали чистую установку взамен существующей, удалите старую версию **её собственным скриптом**. Сверьтесь с инструкциями для [0.77b](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.8b/version/0.77b/universal-vpn/README.md) и [0.76b](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.8b/version/0.76b/universal-vpn/README.md). Подключать старый том `/etc/mihomo` при чистой установке нельзя.
 
 ## 2. Проверьте устройство
 
