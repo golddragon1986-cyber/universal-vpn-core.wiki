@@ -1,16 +1,18 @@
-[Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сеть-VETH) · **English**　|　[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
+**English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сеть-VETH)　|　[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
 
-# Change the container IP, prefix and gateway
+# Change the container IP and gateway
 
-[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [Change a running system](#panel) · [Set the network at installation](#install) · [Recovery](#recovery)
+[Change addresses](#panel)　·　[Verify](#check)　·　[New install](#install)　·　[Recovery](#recovery)
 
-VETH connects UvpnC to a dedicated RouterOS bridge. Move it if the default `172.31.41.0/24` overlaps a network you use. **The panel's LAN address and port 19091 stay the same.** The client LAN and WAN addresses are unchanged. A component upgrade from 0.77b preserves the service addresses.
+The VETH interface connects UvpnC to a dedicated bridge on your router. Move it if the default subnet `172.31.41.0/24` overlaps a network you use.
+
+**Keep using the same LAN address and port 19091.** The change affects only the internal link between the router and the container. A component upgrade preserves this link.
 
 ![The panel URL stays the same while the bridge and container move to a new subnet](images/en/veth-map.png)
 
 ## Choose a free subnet
 
-In this example `10.77.88.8/29` has network address `.8` and broadcast address `.15`. Hosts can use `.9` through `.14`. Assign `.9` to the router bridge and `.10` to the container.
+In `10.77.88.8/29` the usable addresses run from `.9` to `.14`. This example assigns `10.77.88.9` to the bridge and `10.77.88.10` to the container. The network address `.8` and broadcast address `.15` are reserved.
 
 - Use a prefix from `/8` through `/30` entirely inside `10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`.
 - Choose two different host addresses in the same subnet. Enter the bridge gateway without a prefix.
@@ -20,25 +22,39 @@ In this example `10.77.88.8/29` has network address `.8` and broadcast address `
 
 ## Change a running system
 
-Save [backups](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore), record the current addresses and keep an independent WinBox session open on the LAN. Let queued operations finish and apply or discard the shared draft. **The change restarts the container and temporarily interrupts the panel and VPN.**
+> **Expect a short VPN and panel outage.** Keep an independent WinBox session on the LAN. Save [backups](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore), write down the current address pair and wait for queued operations to finish. Review and apply or discard the draft.
 
 1. Under **Quick setup → RouterOS** or **Core status**, find **Container VETH network** and choose **Change network**. A read-only card indicates missing management support. Check the original installation.
 
 ![Current network and Change network button](images/en/veth-wizard.png)
 
-2. Enter `10.77.88.10/29` in **Container IPv4 / prefix** and `10.77.88.9` in **RouterOS gateway (IPv4)**. The prefix is required in the panel. To use automatic gateway selection, **clear the existing gateway**. The first usable address is chosen unless it belongs to the container, in which case the second is used.
+2. Fill in the two fields. The panel requires the prefix on the container IP.
+
+| Field | Example |
+|---|---|
+| Container IPv4 / prefix | `10.77.88.10/29` |
+| RouterOS gateway (IPv4) | `10.77.88.9` |
+
+For automatic selection, **clear the previous gateway**. The first usable address is chosen unless it belongs to the container, in which case the second is used.
 
 ![VETH editor with a new subnet and gateway](images/en/veth-fields.png)
 
 3. Select **Check network**. If the subnet overlaps your LAN, choose a different subnet. Changing only the last octet within the same conflicting range will not help.
 
+<details>
+<summary>See the subnet conflict warning</summary>
+
 ![Example of a conflict with the home LAN](images/en/veth-conflict.png)
+
+</details>
 
 4. Review the old and new IP, gateway and subnet. Use **Back** to make corrections. The check is valid for three minutes and the current configuration. If either changes, rerun it. Select **Confirm network change**. The request is separate from the shared draft.
 
 ![Review both endpoints and the warning about terminal confirmation](images/en/veth-preview.png)
 
-With an active RouterOS scheduler job, the router checks for requests every ten seconds. Keep the page open and wait. If the panel explicitly requests **terminal confirmation**, as on Home with `scheduler=no`, open the correct router in WinBox and run the displayed command **once** as administrator.
+**Automatic confirmation.** With the scheduler job active, the router checks for requests every ten seconds. Keep the page open and [wait for the result](#check).
+
+**Manual confirmation.** If the panel displays the command below, open WinBox on the correct router and run it **once** as administrator. This is the usual flow on Home with `scheduler=no`.
 
 ![Terminal confirmation request and cancellation button](images/en/veth-terminal.png)
 
@@ -52,13 +68,25 @@ You can cancel a manual request before starting the script. You do not need to e
 
 ## Check the result
 
-RouterOS updates the bridge, VETH, container environment, REST restrictions, managed routes, forwarding and filters. It checks panel readiness, a single Mihomo process and authenticated RouterOS access over TLS.
+The router checks the proposed addresses again, updates its managed rules and restarts the container. To finish, it must verify the panel, one Mihomo process and authenticated REST access.
+
+<details>
+<summary>See the successful change</summary>
 
 ![Successful change and new VETH settings](images/en/veth-ok.png)
 
-Open the previous LAN URL, select **Quick setup → RouterOS → Check RouterOS** and inspect the traffic path. Expect REST on `10.77.88.9` port 8443 and container DNS on `10.77.88.10` port 53 in this example. Check any external monitoring or manual routes that use the former IP.
+</details>
+
+1. Reopen the original LAN URL and select **Quick setup → RouterOS → Check RouterOS**.
+2. In this example REST should use `10.77.88.9` on port 8443, and DNS should use `10.77.88.10` on port 53.
+3. Test a new connection from a client. Check any manual routes, DNS overrides or monitoring systems that still reference the old IP.
+
+<details>
+<summary>Check the traffic path after the restart</summary>
 
 ![Updated service addresses and original panel URL](images/en/veth-topology.png)
+
+</details>
 
 ```routeros
 /interface/veth/print detail where name="uvpn-main-veth"
@@ -108,3 +136,7 @@ Do not change managed rules during the operation. Scripts 02–04 are blocked wh
 - `recovery` means restoration was not confirmed. Inspect the log, VETH, bridge, REST restrictions and container status before taking further action.
 
 To return to the original addresses after a successful change, repeat the panel procedure with the previous pair if it is free. Restoring a panel backup does not readdress RouterOS.
+
+---
+
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Trace a route →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics)

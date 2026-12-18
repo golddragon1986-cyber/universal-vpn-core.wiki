@@ -1,10 +1,16 @@
-[Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Подписки-и-соединения) · **English**　|　[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
+**English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Подписки-и-соединения)　|　[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
 
-# Subscriptions, connections and the main route
+# Add a VPN subscription or server
 
-[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [Quick setup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup) · [Scenarios](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios)
+Start with the item your provider sent you. After import, check the server and choose which devices will use it.
 
-A new installation starts with DIRECT. Adding a working server gives you an exit to select. Decide whether to use it for the network, one device or selected sites.
+| What you received | Where to go |
+|---|---|
+| An HTTPS subscription URL | [Add a subscription](#subscription) |
+| A single URI, a list of links or a file | [Import connections](#import) |
+| The server is already listed | [Check and enable it](#check) |
+
+<a name="subscription"></a>
 
 ## Add a subscription
 
@@ -14,19 +20,32 @@ A new installation starts with DIRECT. Adding a working server gives you an exit
 
 ![Subscription form with a sample URL](images/en/subscription.png)
 
-The initial quota and expiry refresh interval is five minutes. Zero disables this polling. Refresh the subscription itself to fetch new servers and scenarios. When replacing a URL, request the updated server list in the editor. After updating, check the active route and rule assignments, especially when several nodes share an address.
+**Refreshing the subscription.** The five-minute timer checks quota and expiry. Set it to zero to stop polling. To fetch new servers and scenarios, refresh the subscription itself. If you replace its URL, request the new server list in the editor.
+
+<a name="import"></a>
 
 ## Import a single connection
 
-Open **VPN → Connections → Import connections**. Choose a file or paste one URI per line. You can also import Base64, Mihomo JSON or YAML, supported Xray JSON, WireGuard, AmneziaWG or OpenVPN. OpenVPN requires a single remote and inline certificates and keys. The limit is 200 entries and 2 MiB per import.
+1. Select **VPN → Connections → Import connections**. Choose a file or paste one URI per line.
+2. The panel accepts Base64, Mihomo JSON or YAML, supported Xray JSON, WireGuard, AmneziaWG and OpenVPN. OpenVPN requires a single remote and inline certificates and keys.
+3. Stay within **200 entries and 2 MiB** per import. Leave immediate pool activation off, then select **Save and apply**.
+
+<details>
+<summary>See the import dialog</summary>
 
 ![Import from a file or text and choose whether to enable the servers](images/en/import.png)
 
-For the first test leave immediate pool activation unchecked. Select **Save and apply**. Use **Standalone connections** to find imported entries or **All connections** to include subscription nodes. The JSON editor may display private keys.
+</details>
+
+Use **Standalone connections** to find imported entries or **All connections** to include subscription nodes. Keep the JSON editor private because it may display access keys.
+
+<a name="check"></a>
 
 ## Check and enable
 
-Select **Check** next to Helsinki. The check requests `https://www.gstatic.com/generate_204` through that node and expects HTTP 204 within five seconds. Try another node if it fails. Select **Enable** for a responding server. A disabled multi-server profile tests its first server. Expand it to check individual servers.
+1. Select **Check** next to Helsinki. The check expects HTTP 204 from `https://www.gstatic.com/generate_204` within five seconds.
+2. If the check fails, try another server. Expand a disabled multi-server profile to test individual servers. Its own check tests only the first one.
+3. Choose **Enable** for a responding server. A row showing **Disable** is already enabled.
 
 ![Two enabled connections in the Home subscription](images/en/vpn.png)
 
@@ -42,6 +61,15 @@ VPN edits are queued immediately. Changes under **Overview → Current scenario*
 
 In **Quick setup → Review and apply → Connection speed**, select **Main route → Run speed test**. The test can transfer up to **250 MiB per route**.
 
+<details>
+<summary>See the speed test settings</summary>
+
 ![Speed test with Main route selected](images/en/speed.png)
 
+</details>
+
 Before disabling a server, move the main route and any dependent [personal scenarios](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Personal-scenarios) to another working exit. In a subscription load balancer, the source profile link and the scenario link open different editors.
+
+---
+
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Built-in scenarios →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios)

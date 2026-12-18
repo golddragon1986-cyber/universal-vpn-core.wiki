@@ -1,10 +1,12 @@
-[Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Проверка-маршрута) · **English**　|　[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
+**English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Проверка-маршрута)　|　[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
 
-# Check a rule and add a site exception
+# Find the matching rule and exclude one site
 
-[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [Built-in scenarios](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios) · [Clients](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Clients-and-DNS)
+[Find a rule](#match)　·　[Logs](#logs)　·　[Priority](#priority)　·　[Site exception](#example)
 
-If a site still sees the ISP address, start with [Diagnostics](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics). Use the tracer to predict the new route and the monitor to inspect an actual connection. Then look for the matching rule.
+If a site uses the wrong exit, [trace the request](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics) first. Then check which rules matched. The [worked example](#example) keeps a work portal on the ISP while other sites use the VPN.
+
+<a name="match"></a>
 
 ## 1. Find a matching set
 
@@ -18,11 +20,18 @@ If a site still sees the ISP address, start with [Diagnostics](https://github.co
 
 The demonstration hostname is illustrative. A match in a set still depends on the client policy and any earlier rules.
 
+<a name="logs"></a>
+
 ## 2. Verify a new connection
 
 In **Logs → Activity log → Connections**, filter by the laptop IP. Open the site again and compare Destination, Rule and Route.
 
+<details>
+<summary>Compare two connections in the activity log</summary>
+
 ![A VPN exit and a direct exit on the same laptop](images/en/logs.png)
+
+</details>
 
 For short connections, open the Mihomo core log. Note the current level, temporarily enable **Connections · info** and save. Open a new connection on the laptop, for example in Windows PowerShell.
 
@@ -31,6 +40,8 @@ curl.exe -4 -I --max-time 15 https://example.org/
 ```
 
 Filter by `192.168.88.35` or the actual domain. Read the matched rule and exit, then restore the previous logging level. Logs can contain private browsing information. An HTTP response alone does not establish which route was used.
+
+<a name="priority"></a>
 
 ## 3. Understand rule priority
 
@@ -44,9 +55,20 @@ Filter by `192.168.88.35` or the actual domain. Read the matched rule and exit, 
 | 5 | Extra rules and scenario conditions, evaluated in order |
 | 6 | Final `MATCH` rule |
 
-**Main route** (`SELECTOR`) uses the selected channel or group. **Direct** (`DIRECT`) connects through Mihomo without a VPN. **Via router** (`TRANSIT`) uses the router exit group, which initially selects DIRECT. **Block** (`REJECT`) refuses the connection. Bypass via RouterOS takes effect before Mihomo.
+| Label | Value | How the request exits |
+|---|---|---|
+| Main route | `SELECTOR` | Selected channel or group |
+| Direct | `DIRECT` | Mihomo connects without a VPN |
+| Via router | `TRANSIT` | Router exit group, initially DIRECT |
+| Block | `REJECT` | Connection refused |
 
-A protocol condition or a real-IP domain check can require wider LAN capture. A direct connection can still appear in the monitor. Replies to incoming port forwards are excluded from VPN capture. A new outbound connection initiated by that same server still follows its normal policy.
+A client bypass in RouterOS takes effect before Mihomo.
+
+**Why direct connections appear in the monitor.** Some protocol and domain checks require broader LAN capture. Check the actual route on the connection.
+
+**Port forwarding.** Replies to incoming connections forwarded by RouterOS avoid VPN capture. A separate outbound connection initiated by the LAN server still follows its normal policy.
+
+<a name="example"></a>
 
 ## 4. Exclude one portal from a cloned scenario
 
@@ -59,3 +81,7 @@ Suppose a work portal requires your ISP address, while other external sites shou
 5. To undo, switch back to the original scenario. A client with a personal policy needs the exception in that personal scenario.
 
 **Add to scenario** affects the selected scenario. **Add rule** creates a shared service rule.
+
+---
+
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Trace a route →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics)

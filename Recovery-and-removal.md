@@ -1,10 +1,10 @@
-[Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Отключение-и-удаление) · **English**　|　[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
+**English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Отключение-и-удаление)　|　[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
 
-# Disable routing, restore access or uninstall
+# Restore internet access or remove UvpnC
 
-[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [Backups](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore) · [Troubleshooting](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting)
+To restore the ISP connection, start with **Direct**. To take the container offline for maintenance, also disable DNS redirection. Only uninstall if you want to delete the installation and its data.
 
-> **Check the Image field on Overview → System first.** A panel updated to 0.8b through Components still runs on the 0.77b or 0.77b-upx image. In that case use the [0.77b scripts](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.8b/version/0.77b/universal-vpn/README.md) and [component rollback instructions](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#rollback). The removal command below belongs only to an actual 0.8b image.
+> **Use scripts for the image shown under Overview → System.** If the panel is 0.8b but the image is 0.77b or 0.77b-upx, use [the 0.77b scripts](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.8b/version/0.77b/universal-vpn/README.md). To revert just the components, see [rollback](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#rollback).
 
 If connectivity failed during a VETH change, [check the existing request](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#recovery). Wait for it to finish or cancel an unstarted manual request. Use an independent LAN connection and replace `usb1-part1/universal-vpn` with the directory from your installer report.
 
@@ -45,7 +45,11 @@ Look for `Installer DNS and Fake-IP routing disabled.` The installed activation 
 
 Verify that the installer entries are gone. Check independently imported client policies separately. Restore the original DNS on devices that pointed directly at the container. On Windows, run `ipconfig /flushdns` and `nslookup example.com`, then reopen applications.
 
-**If the panel is unreachable**, open WinBox from the LAN. Use Neighbors and MAC access only if enabled on that network. Check the disk and container. With no overrides, general capture or exported routes, script 03 can run on a stopped installation. If it asks you to select DIRECT, restore panel access and clear the remaining policies first. Never fabricate a missing marker or delete rules by a broad prefix.
+### If the panel is unreachable
+
+1. Open WinBox over the LAN. If available, use Neighbors and MAC access. Check the disk and container.
+2. Script 03 can run on a stopped installation if there are no overrides, general capture or exported routes. If it requests DIRECT, restore panel access and [clear remaining policies](#direct).
+3. If a marker is missing, verify the disk and script version. Never fabricate a marker or remove rules by a broad prefix.
 
 <a name="enable"></a>
 
@@ -67,7 +71,7 @@ After script 03, run script 02 on the running container.
 
 <a name="uninstall"></a>
 
-## Remove an actual 0.8b installation
+## Permanently remove the 0.8b image
 
 > **This permanently deletes the container and its working data, including subscriptions and settings.** The line below already contains confirmation. There is no second prompt. Save both backups on your computer first.
 
@@ -88,3 +92,7 @@ The script verifies ownership, stops the container and removes its managed resou
 **Older or custom images.** Save the previous TAR, scripts, both backups and provider details. Remove the installation with its own scripts. Check that the ordinary internet connection works. [Install into a fresh directory](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik) with no previous data volume attached, then [restore a compatible backup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore).
 
 Remove personal policies and apply the draft before returning to older software. Keep a separate copy of the current data. Restoring a complete RouterOS backup also affects unrelated router settings and requires a reboot.
+
+---
+
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Router checklist →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik)

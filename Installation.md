@@ -1,12 +1,14 @@
-[Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка) · **English**　|　[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
+**English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка)　|　[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
 
-# Install UvpnC 0.8b from GitHub
+# Install from GitHub
 
-[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [Router checklist](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik) · [Manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation) · [Uninstall](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal)
+[Choose an image](#choose)　·　[Command](#command)　·　[Verify](#check)
 
-For a **fresh installation only**. To keep a stock 0.77b installation, follow [Upgrade](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade). Check the [router, network and disk](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik) first. The automatic loader creates `universal-vpn`, so the directory must not already exist. Check other disks for old files and make sure `uvpn-install-08.rsc` is free.
+Use this method for a **new installation**. The router downloads the image, verifies it and starts the container. If you have stock 0.77b, follow the [upgrade guide](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade) instead.
 
-> The installer changes RouterOS settings, starts the container and enables IPv4 DNS redirection and the FakeIP route after readiness checks. Use a separate LAN connection for administration.
+> Save your [backups](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore) and keep WinBox open over the LAN. The installer redirects client DNS and enables routing after its startup checks.
+
+<a name="choose"></a>
 
 ## 1. Choose a package
 
@@ -18,9 +20,11 @@ For a **fresh installation only**. To keep a stock 0.77b installation, follow [U
 
 If more than one suitable disk is available and the loader cannot choose, use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation). UPX stores the TAR temporarily on `uvpn08ram`. Keep this name free. The extracted image and data stay on persistent storage.
 
+<a name="command"></a>
+
 ## 2. Run one command
 
-The default container IP is `172.31.41.2/24` with gateway `172.31.41.1`. For a different subnet [set the VETH variables](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install) in the same terminal first. The loader detects your architecture.
+[Check the router](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). The target directory `universal-vpn` must not exist. Keep `uvpn-install-08.rsc` free. If the default subnet `172.31.41.0/24` overlaps your network, [choose a VETH subnet](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install) first. The installer detects your architecture.
 
 In **WinBox → New Terminal** paste **one complete line**, including the braces.
 
@@ -77,4 +81,6 @@ These commands also apply after a manual install.
 
 Open the reported LAN URL and check that ordinary websites work. A clean installation starts with DIRECT and no servers.
 
-[Change language](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Change-language) · [Connect a VPN](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup) · [Choose a scenario](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios)
+---
+
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[First connection →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup)

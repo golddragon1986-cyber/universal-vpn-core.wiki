@@ -1,10 +1,10 @@
-[Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Подготовка-MikroTik) · **English**　|　[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
+**English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Подготовка-MikroTik)　|　[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
 
-# Prepare your MikroTik for UvpnC 0.8b
+# Check your MikroTik before installing
 
-[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [Automatic installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation) · [Manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation)
+Check the architecture, storage and network before removing an existing installation. These steps cover **RouterOS 7.25.x**. If stock 0.77b is running, [upgrade it in place](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
 
-This checklist covers a **fresh installation** on RouterOS 7.25.x. If you have stock 0.77b, first review the [in-place upgrade options](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade). Use WinBox from a trusted LAN and make sure you have physical access to the router.
+Keep a separate WinBox connection over a trusted LAN and make sure you can physically reach the router.
 
 ## 1. Save your settings
 
@@ -60,4 +60,6 @@ If either `container` or `fetch` is disabled in device mode, run the following c
 
 The panel uses HTTP on the LAN. Do not expose port 19091 to the internet. The RouterOS scheduler is optional.
 
-[Install from GitHub](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation) · [Choose a disk manually](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation)
+---
+
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Install from GitHub →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation)

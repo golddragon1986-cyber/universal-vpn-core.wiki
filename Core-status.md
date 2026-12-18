@@ -1,14 +1,12 @@
-[Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Состояние-ядра) · **English**　|　[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
+**English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Состояние-ядра)　|　[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
 
-# Core status, traffic and memory limits
+# Read memory usage and set limits
 
-[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [Check startup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#check) · [Troubleshooting](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting)
-
-Under **System → Core status**, check the panel version, Mihomo instances, active connections and RAM. This example shows one instance, 28 active connections and 84 MiB of container usage.
+Open **System → Core status**. To size a memory limit, check **Container RAM (cgroup)** and its peak. The Overview graph shows a different measurement, the memory attributed to running processes.
 
 ![Core status in 0.8b with connection counts, traffic totals and memory usage](images/en/core.png)
 
-## Why memory readings differ
+## Which reading should I use?
 
 | Reading | Meaning |
 |---|---|
@@ -17,7 +15,9 @@ Under **System → Core status**, check the panel version, Mihomo instances, act
 | Peak container RAM | Highest recorded usage. Sampled peaks can miss brief spikes. |
 | Out-of-memory kills | Processes terminated for lack of RAM. A rising count warrants checking limits and host headroom. |
 
-Here PSS is 58 MiB, the container currently uses 84 MiB and the recorded peak is 119 MiB. A hard limit of 100 MiB would already be below the observed peak. Watch normal traffic, GeoDAT downloads and subscription refreshes. Installer thresholds do not define working limits.
+**Example.** Processes account for 58 MiB, the container currently uses 84 MiB, and the peak reached 119 MiB. A 100 MiB hard limit would allow current usage but could interrupt the next peak.
+
+Check usage during GeoDAT downloads and subscription refreshes. The [installer thresholds](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation) describe the space needed to install the image. Your working limits depend on your traffic and rules.
 
 <a name="limits"></a>
 
@@ -26,7 +26,7 @@ Here PSS is 58 MiB, the container currently uses 84 MiB and the recorded peak is
 > RouterOS can restart the container, temporarily interrupting VPN and DNS. Keep an independent LAN connection to WinBox and record the original values.
 
 1. In **Resources**, select **Memory limits**. If the button is absent, check [RouterOS connectivity](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting#panel). Wait for the current limits to load.
-2. Enter whole MiB values. A **soft limit** may slow the container above that level. Reaching the **hard limit** can cause processes to be terminated. Enter `0` to remove the corresponding limit.
+2. Enter whole MiB values. Above the **soft limit** the container can slow down. At the **hard limit** the system can terminate processes. Set either value to `0` to remove that limit.
 3. With a nonzero hard limit the soft limit cannot exceed it. The panel rejects a new nonzero hard limit below current usage. Leave room for peak traffic and RouterOS.
 4. Select **Apply limits** once and leave the dialog open until the panel verifies the settings. Recheck the displayed values. This operation is separate from the shared draft.
 
@@ -44,4 +44,8 @@ Compare `memory-high` and `memory-max` with the requested soft and hard limits. 
 
 ## TCP and UDP counters
 
-**Active connections** counts currently open sessions. The total may include sessions whose transport has yet to be determined. In 0.8b **Mihomo traffic**, including the TCP and UDP rows, counts bytes since core startup **including closed connections**. Restarting the core resets these counters. Use [Diagnostics](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics) for the path of a particular connection.
+**Active connections** counts open sessions right now. **Mihomo traffic** counts bytes since the last core restart. Its TCP and UDP rows include closed sessions. Restarting the core resets those counters. To see the server behind a specific request, [open the connection path](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics#monitor).
+
+---
+
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Backups →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore)

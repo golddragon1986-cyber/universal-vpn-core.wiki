@@ -1,10 +1,12 @@
-[Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Ручная-установка) · **English**　|　[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
+**English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Ручная-установка)　|　[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
 
-# Install UvpnC 0.8b manually
+# Install from local files
 
-[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [Prepare the router](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik) · [Automatic installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation)
+[Downloads](#download)　·　[Upload](#files)　·　[Import](#import)　·　[Start](#start)
 
-Use this procedure to choose a disk or download and verify all files on your computer. The router still needs `fetch=yes` and external DNS. For an existing 0.77b installation, see [Upgrade](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
+Use your computer to verify the downloads or choose the disk yourself. [Check RouterOS first](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). The router still needs external DNS and `fetch=yes`. For stock 0.77b see [Upgrade](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
+
+<a name="download"></a>
 
 ## 1. Verify the files
 
@@ -81,4 +83,6 @@ Wait for **Image verified.** The container is stopped with automatic startup ena
 
 Wait for `Client IPv4 DNS interception and Fake-IP route enabled.` If readiness fails, [fix the cause](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting#ready) and repeat only the second import on the running container.
 
-[Verify the installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#check) · [Quick setup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup)
+---
+
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[First connection →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup)

@@ -1,12 +1,10 @@
-[Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Диагностика) · **English**　|　[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
+**English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Диагностика)　|　[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
 
-# Troubleshooting UvpnC 0.8b
+# Troubleshoot installation and routing
 
-[Contents](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [Installation checks](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#check) · [Restore access](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal#disable)
+> **Internet down for everyone?** Stay connected to MikroTik over the LAN and [restore direct access](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal#disable). Keep the container running while clients depend on its DNS.
 
-If all clients lose connectivity, keep local access to MikroTik and start with [recovery](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal#disable). Avoid stopping a working container while clients still depend on its DNS.
-
-The commands below assume the default container address `172.31.41.2`. Substitute the current [VETH IP](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#check) in probes, DNS, access rules and routes. For an interrupted network change, check [VETH recovery](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#recovery) first.
+Find your symptom below. If you have an exact error message, search this page for its first few words.
 
 | Symptom | Check |
 |---|---|
@@ -16,6 +14,8 @@ The commands below assume the default container address `172.31.41.2`. Substitut
 | A site uses the wrong exit | [Client, scenario and path](#route) |
 | DNS returns `198.18.x.x` | [FakeIP](#dns) |
 | Panel 0.8b, image 0.77b | [Expected result after component updates](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#check) |
+
+**Changed the VETH subnet?** In all commands below, replace `172.31.41.2` with the current container IPv4. For an interrupted change, check [VETH recovery](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#recovery) first.
 
 <a name="install"></a>
 
@@ -52,7 +52,9 @@ Run these read-only commands in WinBox.
 /log/print where topics~"container"
 ```
 
-Check the mounted disk, running flag `R` and the LAN address in the NAT rule. A manual installation still needs [startup and activation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#start) after script 01. Use HTTP on port 19091 from the trusted LAN. If **Check RouterOS** fails, check `www-ssl` on TCP 8443, certificate `uvpn-main-rest` and the container's IPv4 restriction, normally `172.31.41.2/32`. Do not open REST to WAN or all LAN clients.
+1. Confirm the disk is mounted and the container has the running flag `R`. Manual installs still need [startup and activation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#start) after script 01.
+2. Check the LAN address in the NAT rule. Open it over HTTP on port 19091 from your trusted LAN.
+3. If **Check RouterOS** fails, check `www-ssl` on TCP 8443, certificate `uvpn-main-rest` and the allowed source IP, normally `172.31.41.2/32`. Keep REST restricted to the container.
 
 <a name="ready"></a>
 
@@ -64,7 +66,9 @@ If the panel and Mihomo did not become ready, check available RAM, disk and the 
 /tool fetch url="http://172.31.41.2:9091/api/lab/status" output=user
 ```
 
-Look for `status` equal to `ready`, `panel` equal to `rust`, `standalone` equal to `true` and `mihomo_count` equal to `1`. For a DNS failure check the container resolver.
+Expect `status` = `ready`, `panel` = `rust`, `standalone` = `true` and `mihomo_count` = `1`.
+
+For a DNS failure, check the container resolver.
 
 ```routeros
 :put [:resolve domain-name="example.com" server=172.31.41.2 type=ipv4]
@@ -109,3 +113,7 @@ Replace the hostname in both commands. Close old connections after changing a sc
 - **Editor reports a stale configuration.** Wait for queued tasks, reopen the editor and review current values before repeating only missing changes.
 - **Port forwarding.** Compare a new incoming connection with a separate outbound request from the same LAN server. [Check rule priority](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Rules-and-logs).
 - **Reporting a problem.** Include router model, architecture, RouterOS version, image and panel versions, method, scenario and sanitized error. Exclude credentials, subscription URLs, backups and private domains.
+
+---
+
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Recovery and removal →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal)
