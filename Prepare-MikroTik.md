@@ -14,15 +14,24 @@ Keep a separate WinBox connection over a trusted LAN and make sure you can physi
 
 ## 2. Verify the package and device mode
 
-Run these commands in **WinBox → New Terminal**.
+Run this read-only block in **WinBox → New Terminal**. It returns five lines. [Example and field descriptions](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#preflight).
 
 ```routeros
-/system/package/print where name="container"
-/system/device-mode/print
+{
+  :local yn do={ :if ($1 = true) do={ :return "yes" } else={ :return "no" } }
+  :local pkgOK ([:len [/system package find where name="container" and disabled=no]] > 0)
+  :local ctOK [/system device-mode get container]
+  :local ftOK [/system device-mode get fetch]
+  :put ("architecture-name: " . [/system resource get architecture-name])
+  :put ("free-hdd-space: " . ([/system resource get free-hdd-space] / 1048576) . " MiB")
+  :put ("free-memory: " . ([/system resource get free-memory] / 1048576) . " MiB")
+  :put ("package.container: " . [$yn $pkgOK])
+  :put ("device-mode: container=" . [$yn $ctOK] . " fetch=" . [$yn $ftOK])
+}
 ```
 
-- The installed `container` package must be enabled. If missing or disabled, [install or enable it](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#package).
-- Both `container` and `fetch` must read `yes`. Otherwise [enable the features and confirm physically](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#mode). Recheck them after the reboot.
+- For `package.container: no`, [install or enable the package](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#package).
+- For `container=no` or `fetch=no` on the last line, [enable the permission](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#mode). Check again after the reboot.
 
 <a name="access"></a>
 
@@ -46,10 +55,7 @@ The panel uses HTTP on the LAN. Do not expose port 19091 to the internet. The Ro
 
 ## 4. Read the available resources
 
-```routeros
-/system/resource/print
-/disk/print detail
-```
+Use the first three lines of the [short check](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#preflight). For external storage only, check `free` in `/disk/print detail`.
 
 Read `architecture-name`, `free-hdd-space` and `free-memory`. Use the [image selection table](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose). With more than 80 MiB free internally and more than 200 MiB free RAM, consider UPX. ARM64 needs at least 81 MiB of free disk space. If no suitable image fits internally, use a writable external ext4 drive.
 

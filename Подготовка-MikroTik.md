@@ -14,15 +14,24 @@
 
 ## 2. Проверьте пакет и разрешения
 
-Выполните команды в **WinBox → New Terminal**.
+Вставьте блок целиком в **WinBox → New Terminal**. Он только читает настройки и выводит пять строк. [Пример и расшифровка каждого показателя](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#preflight).
 
 ```routeros
-/system/package/print where name="container"
-/system/device-mode/print
+{
+  :local yn do={ :if ($1 = true) do={ :return "yes" } else={ :return "no" } }
+  :local pkgOK ([:len [/system package find where name="container" and disabled=no]] > 0)
+  :local ctOK [/system device-mode get container]
+  :local ftOK [/system device-mode get fetch]
+  :put ("architecture-name: " . [/system resource get architecture-name])
+  :put ("free-hdd-space: " . ([/system resource get free-hdd-space] / 1048576) . " MiB")
+  :put ("free-memory: " . ([/system resource get free-memory] / 1048576) . " MiB")
+  :put ("package.container: " . [$yn $pkgOK])
+  :put ("device-mode: container=" . [$yn $ctOK] . " fetch=" . [$yn $ftOK])
+}
 ```
 
-- Пакет `container` должен быть установлен и включён. Если его нет или стоит флаг `X`, [установите или включите пакет](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#package).
-- В режиме устройства нужны `container: yes` и `fetch: yes`. Если они отключены, [включите функции и подтвердите изменение на роутере](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#mode). После перезагрузки проверьте настройки повторно.
+- Если `package.container: no`, [установите или включите пакет](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#package).
+- Если в последней строке есть `container=no` или `fetch=no`, [разрешите нужные функции](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#mode). Повторите проверку после перезагрузки.
 
 <a name="access"></a>
 
@@ -51,10 +60,7 @@
 
 ## 4. Проверьте свободные ресурсы
 
-```routeros
-/system/resource/print
-/disk/print detail
-```
+Используйте первые три строки [короткой проверки](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#preflight). Только для внешнего накопителя дополнительно посмотрите поле `free` в выводе `/disk/print detail`.
 
 Сверьте `architecture-name`, `free-hdd-space` и `free-memory` с [таблицей выбора образа](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#choose). Если внутри свободно больше 80 МиБ и свободной ОЗУ больше 200 МиБ, можно выбрать UPX. Для ARM64 на диске нужно минимум 81 МиБ. Если подходящий образ не помещается внутри, нужен внешний носитель ext4 с доступом на запись.
 
