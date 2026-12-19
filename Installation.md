@@ -148,23 +148,12 @@ The [sample check](#preflight) shows ARMv7 with 50 MiB free on the internal driv
 
 ### RAM for a fresh installation
 
-Check **`free-memory`** in the [quick check](#preflight). The router needs enough free RAM both to install UvpnC and to [handle your usual traffic](#ram-load). Plan for the larger requirement and leave headroom for RouterOS.
-
-**UPX used the most RAM at first launch.** In the tests, extracting the image from a RAM disk used about **22–26 MiB** of additional RAM. After launch the peak reached **82–97 MiB**. The installer still requires **96 MiB free on ARMv7** or **192 MiB on ARM64** before downloading UPX.
-
 | Stage, MiB | ARM64 standard | ARM64 UPX | ARMv7 standard | ARMv7 UPX |
 |---|---:|---:|---:|---:|
 | TAR download peak | 6.1 | 25.8 | 1.1 | 21.4 |
 | Extraction peak | 30.8 | 26.0 | 29.0 | 21.8 |
 | 31–32 s after launch | 46.9 | 95.1 | 38.7 | 81.8 |
 | **Peak over the entire run** | **48.9** | **97.1** | **38.7** | **81.8** |
-| Peak as a share of 1024 MiB | 4.8% | 9.5% | 3.8% | 8.0% |
-| Free before the test | 310.6 | 311.1 | 715.7 | 717.0 |
-| Free at peak | 261.6 | 214.0 | 677.0 | 635.2 |
-
-Both test routers had **1024 MiB of RAM**. The first four rows show the increase in router RAM usage over the pre-installation baseline. The last two show free RAM. Each build was tested once in `DIRECT` mode without subscriptions. Samples were taken about every 104 ms. Background activity and caching can affect the results.
-
-**ARMv7 with 256 MiB of RAM.** For comparison, the same peaks would account for **15.1%** of total RAM with the standard image and **32.0%** with UPX. These percentages are projections for a smaller router. Check its actual free RAM before installing.
 
 <a name="ram-load"></a>
 
@@ -216,36 +205,7 @@ Connection counts are rounded to whole numbers. The RAM estimate uses the share 
 
 Both examples use the **same 0–1024 MiB scale**. Each bar starts with **about 100 MiB for RouterOS**. The four dots show the total for **5, 10, 20 and 30 active clients**. Red indicates demand above the router’s total RAM.
 
-![RAM including 100 MiB for RouterOS. With 20 clients and 35% capture, ARMv7 uses 240 MiB with the standard image and 285 MiB with UPX. ARM64 uses 250 and 300 MiB respectively. All values are in the tables below.](images/en/ram-sizing.png)
-
-<details>
-<summary>View totals in MiB for 5, 10, 20 and 30 clients</summary>
-
-The numbered columns show active client counts. Totals include RouterOS. **Bold** numbers exceed installed RAM.
-
-**ARMv7 · 256 MiB of RAM**
-
-| Capture | Build | 5 | 10 | 20 | 30 |
-|---|---|---:|---:|---:|---:|
-| 35% | Standard | 165 | 190 | 240 | **290** |
-| 35% | UPX | 210 | 235 | **285** | **335** |
-| 70% | Standard | 185 | 230 | **320** | **410** |
-| 70% | UPX | 230 | **275** | **365** | **455** |
-| 100% | Standard | 200 | **260** | **380** | **500** |
-| 100% | UPX | 245 | **305** | **425** | **545** |
-
-**ARM64 · 1024 MiB of RAM**
-
-| Capture | Build | 5 | 10 | 20 | 30 |
-|---|---|---:|---:|---:|---:|
-| 35% | Standard | 175 | 200 | 250 | 300 |
-| 35% | UPX | 225 | 250 | 300 | 350 |
-| 70% | Standard | 195 | 240 | 330 | 420 |
-| 70% | UPX | 245 | 290 | 380 | 470 |
-| 100% | Standard | 210 | 270 | 390 | 510 |
-| 100% | UPX | 260 | 320 | 440 | 560 |
-
-</details>
+![RAM including 100 MiB for RouterOS. With 20 clients and 35% capture, ARMv7 uses 240 MiB with the standard image and 285 MiB with UPX. ARM64 uses 250 and 300 MiB respectively.](images/en/ram-sizing.png)
 
 **Example with 20 clients**
 
