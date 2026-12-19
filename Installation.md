@@ -37,8 +37,8 @@ Paste this **entire block, including the braces**, into **WinBox → New Termina
 **Example output**
 
 ```text
-architecture-name: arm64
-free-hdd-space: 112 MiB
+architecture-name: arm
+free-hdd-space: 50 MiB
 free-memory: 240 MiB
 package.container: yes
 device-mode: container=yes fetch=yes
@@ -109,21 +109,38 @@ Check the last line. If both permissions read `yes`, continue to [step 4](#netwo
 
 ## 5. Choose the image by architecture and available resources
 
-After a reboot, [run the short check again](#preflight). Compare the first three lines with the table. Use `free-hdd-space` for internal storage and `free-memory` for RAM. For an [external disk](#storage), use its own free space. All thresholds are in MiB before automatic download.
+### Disk space after installation
 
-> **When to choose UPX.** If the router has **more than 80 MiB free on internal storage** and **more than 200 MiB free RAM**, consider UPX for internal installation. On ARM64, check that at least **81 full MiB** are free on disk. Leave headroom for subscriptions, rule sets and VPN traffic.
+**Plan for 50 MiB with UPX or 100 MiB with a standard image** on both ARM64 and ARMv7. These estimates include **15 MiB for subscription data and logs**. Allow more space for large rule sets or growing logs.
+
+Approximate installed sizes before adding user data
+
+| Architecture | UPX | Standard |
+|---|---:|---:|
+| ARM64 | **32.30 MiB** | 77.86 MiB |
+| ARMv7 | **27.17 MiB** | 72.71 MiB |
+
+Including the allowance, ARM64 uses about **47.30 MiB** with UPX or **92.86 MiB** without compression. ARMv7 uses **42.17 MiB** or **87.71 MiB** respectively.
+
+![Plan for 50 MiB with UPX or 100 MiB with a standard image, including a 15 MiB allowance](images/en/install-choice.png)
+
+**Examples from running routers.** The **Overview → System → Container size** field showed **84.9 MiB** on ARM64 (RB5009) and **73.9 MiB** on ARMv7 (RB4011) with standard images. These readings already include working files. Do not add the full 15 MiB allowance again.
+
+### Free space required by the installer
+
+After a reboot, [repeat the quick check](#preflight). Compare `free-hdd-space` and `free-memory` with these **pre-download minimums**. For external storage check the drive’s own free space.
 
 | `architecture-name` | Matching image | Standard | UPX |
 |---|---|---|---|
 | `arm` | ARMv7, 32-bit | 256 MiB disk | 48 MiB disk and 96 MiB RAM |
 | `arm64` | ARM64, 64-bit | 320 MiB disk | 81 MiB disk and 192 MiB RAM |
 
-The UPX recommendation above allows extra RAM beyond the minimum. The standard loader has no separate RAM cutoff at download time. The running container still needs memory.
+> **On ARM64, 50 MiB free before installation is below the automatic UPX threshold.** The loader checks for **81 MiB** before download, allowing 1 MiB for scripts. **80 MiB** must remain after copying them. If internal space falls short, the loader looks for a [suitable external drive](#storage).
 
-- **Standard** is a good choice when disk space is plentiful and RAM is limited. The loader prefers a suitable external ext4 disk, then checks internal storage.
-- **UPX** uses less disk space and stages the archive in RAM. The loader checks internal storage first. If less than 16 MiB remains after extraction on internal storage, the container stays stopped.
+The [sample check](#preflight) shows ARMv7 with 50 MiB free internally and 240 MiB free RAM. This meets both thresholds for automatic UPX installation. On ARM64 more than 200 MiB of free RAM provides headroom above the 192 MiB minimum.
 
-![Three examples of image selection based on free storage and RAM](images/en/install-choice.png)
+- **Standard** is preferable when RAM is limited. The loader checks external ext4 storage first and internal storage second.
+- **UPX** saves disk space. The loader checks internal storage first and stages the TAR in RAM. If less than 16 MiB remains internally after extraction, the container stays stopped.
 
 <a name="storage"></a>
 

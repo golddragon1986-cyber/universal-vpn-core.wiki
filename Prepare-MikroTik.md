@@ -57,7 +57,7 @@ The panel uses HTTP on the LAN. Do not expose port 19091 to the internet. The Ro
 
 Use the first three lines of the [short check](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#preflight). For external storage only, check `free` in `/disk/print detail`.
 
-Read `architecture-name`, `free-hdd-space` and `free-memory`. Use the [image selection table](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose). With more than 80 MiB free internally and more than 200 MiB free RAM, consider UPX. ARM64 needs at least 81 MiB of free disk space. If no suitable image fits internally, use a writable external ext4 drive.
+Allow **50 MiB with UPX** or **100 MiB with a standard image** for the running system on either architecture, including 15 MiB for subscriptions and logs. Before installation, check the [separate installer thresholds](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose).
 
 > **Using external storage?** Use a writable ext4 drive with stable power. A reconnect can change the mount point. Verify the volume ID (`fs-uuid`) and original path before starting the container. [Storage checks](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#storage).
 
