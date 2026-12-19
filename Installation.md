@@ -120,9 +120,12 @@ Approximate installed sizes before adding user data
 | ARM64 | **32.30 MiB** | 77.86 MiB |
 | ARMv7 | **27.17 MiB** | 72.71 MiB |
 
-Including the allowance, ARM64 uses about **47.30 MiB** with UPX or **92.86 MiB** without compression. ARMv7 uses **42.17 MiB** or **87.71 MiB** respectively.
+The chart assumes an empty drive. For internal storage, subtract the **Used** value from `free-hdd-space` in the [pre-installation check](#preflight). This accounts for space already taken by RouterOS and other files.
 
-![Plan for 50 MiB with UPX or 100 MiB with a standard image, including a 15 MiB allowance](images/en/install-choice.png)
+![With 15 MiB for data, UPX leaves 16.70 MiB on ARM64 or 21.83 MiB on ARMv7 on an empty 64 MiB drive. A standard image falls short by 28.86 or 23.71 MiB. On 128 MiB, UPX leaves 80.70 or 85.83 MiB and a standard image leaves 35.14 or 40.29 MiB.](images/en/install-choice.png)
+
+- **64 MiB.** Only UPX fits. On ARMv7 the installer needs at least 48 MiB of free space and 96 MiB of free RAM. On ARM64 the installer needs a larger drive.
+- **128 MiB.** Both builds fit on an empty drive. Only UPX can be installed automatically on a drive of this size. Check the free space and RAM requirements below.
 
 ### Free space required by the installer
 
