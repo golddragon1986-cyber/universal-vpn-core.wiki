@@ -4,7 +4,7 @@
 
 To restore the ISP connection, start with **Direct**. To take the container offline for maintenance, also disable DNS redirection. Only uninstall if you want to delete the installation and its data.
 
-> **Use scripts for the image shown under Overview → System.** If the panel is 0.8b but the image is 0.77b or 0.77b-upx, use [the 0.77b scripts](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.8b/version/0.77b/universal-vpn/README.md). To revert just the components, see [rollback](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#rollback).
+> **Use scripts from the installed image.** Check **Overview → System → Image** and open its [release notes](https://github.com/golddragon1986-cyber/universal-vpn-core/releases). Updating the panel or Mihomo can leave the image unchanged. For a component-only [rollback](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#rollback), keep the container installed.
 
 If connectivity failed during a VETH change, [check the existing request](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#recovery). Wait for it to finish or cancel an unstarted manual request. Use an independent LAN connection and replace `usb1-part1/universal-vpn` with the directory from your installer report.
 
@@ -13,8 +13,8 @@ If connectivity failed during a VETH change, [check the existing request](https:
 | Test the ISP exit | [Restore direct access](#direct) |
 | Remove installed DNS and FakeIP routing | [Disable interception](#disable) |
 | Resume service | [Enable routing](#enable) |
-| Remove the 0.8b image and data | [Uninstall](#uninstall) |
-| Switch versions | [Migration](#migration) |
+| Delete the image and working data | [Uninstall](#uninstall) |
+| Replace the installation | [Migration](#migration) |
 
 <a name="direct"></a>
 
@@ -49,7 +49,7 @@ Verify that the installer entries are gone. Check independently imported client 
 
 1. Open WinBox over the LAN. If available, use Neighbors and MAC access. Check the disk and container.
 2. Script 03 can run on a stopped installation if there are no overrides, general capture or exported routes. If it requests DIRECT, restore panel access and [clear remaining policies](#direct).
-3. If a marker is missing, verify the disk and script version. Never fabricate a marker or remove rules by a broad prefix.
+3. If a marker is missing, check the disk and make sure the scripts match the installed image. Never fabricate a marker or remove rules by a broad prefix.
 
 <a name="enable"></a>
 
@@ -71,23 +71,20 @@ After script 03, run script 02 on the running container.
 
 <a name="uninstall"></a>
 
-## Permanently remove the 0.8b image
+## Remove the installed container
 
 > **This permanently deletes the container and its working data, including subscriptions and settings.** The line below already contains confirmation. There is no second prompt. Save both backups on your computer first.
 
-[Disable interception](#disable) and verify the installation path and marker. The contents of `universal-vpn.install-marker` must be `uvpnc-0.8b`. For another version use its own uninstaller instead.
-
-```routeros
-{ :global uvpnRemove08 "DELETE-0.8b"; /import file-name="usb1-part1/universal-vpn/04-uninstall.rsc" }
-```
-
-The script verifies ownership, stops the container and removes its managed resources, data and static DHCP leases pinned by this installation. The RouterOS container package and device mode remain. Wait for `Universal VPN Core 0.8b removed, including user data.` The directory and release files remain. Inspect and move them out of the installation path before a new automatic installation.
+1. [Disable interception](#disable). Locate the installation directory and read `universal-vpn.install-marker`. Match it to the **Image** entry on Overview.
+2. Open **that image’s release** from the panel or the [release history](https://github.com/golddragon1986-cyber/universal-vpn-core/releases). Use its own `04-uninstall.rsc` and the one-time confirmation from the matching removal instructions. Replace only the example directory with your actual path.
+3. Stop if the marker, scripts or directory do not match. Do not copy the removal command from a newer release.
+4. After the success message, check the router and client DNS. The script removes managed objects, data and leases pinned by this installation. The installation folder and release files may remain. Inspect them before reusing the path.
 
 <a name="migration"></a>
 
-## Switch versions
+## Move to another image
 
-**Stock 0.77b.** Use [Components or full image migration](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade) without uninstalling first. Choose one method before starting.
+Check the [latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) for a supported [update path](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade). If a compatible update exists, do not uninstall first.
 
 **Older or custom images.** Save the previous TAR, scripts, both backups and provider details. Remove the installation with its own scripts. Check that the ordinary internet connection works. [Install into a fresh directory](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik) with no previous data volume attached, then [restore a compatible backup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore).
 

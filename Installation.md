@@ -2,12 +2,11 @@
 
 # Install from GitHub
 
+**[Install UvpnC → Latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)**
+
 [Choose an image](#choose)　·　[Command](#command)　·　[Verify](#check)
 
-Use this method for a **new 0.81b installation**. The router downloads the image, verifies it and starts the container. For an existing installation, do not run the clean installer: check the panel update requirements in the [0.81b release notes](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/tag/v0.81b).
-
-[Full 0.81b guide](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.81b/README.md#install)
-
+Use this page for a **new installation**. If UvpnC is running, follow [Update UvpnC](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade) instead. The download link above always opens the latest release on GitHub.
 
 > Save your [backups](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore) and keep WinBox open over the LAN. The installer redirects client DNS and enables routing after its startup checks.
 
@@ -21,45 +20,22 @@ Use this method for a **new 0.81b installation**. The router downloads the image
 | UPX on ARMv7 | 48 MiB disk and 96 MiB RAM | Prefers internal storage |
 | UPX on ARM64 | 81 MiB disk and 192 MiB RAM | Prefers internal storage |
 
-If more than one suitable disk is available and the loader cannot choose, use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.81b/version/0.81b/universal-vpn/README.md). UPX stores the TAR temporarily on `uvpn081ram`. Keep this name free. The extracted image and data stay on persistent storage.
+The standard image prefers external ext4 storage. UPX uses a temporary RAM disk for the TAR. For a particular drive use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation). Check requirements in the release before starting.
 
 <a name="command"></a>
 
-## 2. Run one command
+## 2. Get the command from GitHub
 
-[Check the router](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). The target directory `universal-vpn` must not exist. Keep `uvpn-install-081.rsc` free. If the default subnet `172.31.41.0/24` overlaps your network, [choose a VETH subnet](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install) first. The installer detects your architecture.
+1. [Check your router](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). Leave the target path `universal-vpn` free. If `172.31.41.0/24` is in use, [choose a VETH subnet](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install) first.
+2. Open the **[latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)**. Find **Fresh installation** or **Чистая установка**. Skip the upgrade command at the top if setting up a new container.
+3. Copy **one complete line** for either **Standard** (Обычный образ) or **UPX**, including its braces. Paste it into **WinBox → New Terminal** on the router.
+4. The loader detects the architecture. If it reports a network conflict, choose a free subnet. An empty container address cancels installation.
 
-In **WinBox → New Terminal** paste **one complete line**, including the braces.
-
-### Standard image
-
-```routeros
-{ :global uvpn081Package "plain"; /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/v0.81b/scripts/install-latest.rsc" dst-path="uvpn-install-081.rsc" check-certificate=yes; /import file-name="uvpn-install-081.rsc" }
-```
-
-### UPX image
-
-```routeros
-{ :global uvpn081Package "upx"; /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/v0.81b/scripts/install-latest.rsc" dst-path="uvpn-install-081.rsc" check-certificate=yes; /import file-name="uvpn-install-081.rsc" }
-```
-
-
-<details>
-<summary>Clean install commands for 0.8b (archive)</summary>
-
-```routeros
-{ :global uvpn08Package "plain"; /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/v0.8b/scripts/install-latest.rsc" dst-path="uvpn-install-08.rsc" check-certificate=yes; /import file-name="uvpn-install-08.rsc" }
-```
-
-```routeros
-{ :global uvpn08Package "upx"; /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/v0.8b/scripts/install-latest.rsc" dst-path="uvpn-install-08.rsc" check-certificate=yes; /import file-name="uvpn-install-08.rsc" }
-```
-
-</details>
+Use the command exactly as published. The loader, filenames and temporary disk must match the release. [Download the full instructions](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/README.md).
 
 ## 3. Wait for completion
 
-The loader checks the GitHub asset digests and sizes against the release values. After download it checks file sizes on the disk. Script 01 verifies the extracted image ID. To calculate SHA-256 directly over the files, use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/blob/v0.81b/version/0.81b/universal-vpn/README.md).
+The loader checks file sizes and the SHA-256 values in GitHub metadata. Script 01 checks the extracted image ID. To verify the actual files on a computer, use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation).
 
 | Message | Meaning |
 |---|---|
@@ -69,14 +45,13 @@ The loader checks the GitHub asset digests and sizes against the release values.
 | `Checking DNS at 172.31.41.2...` | Checks an IPv4 response for `example.com` at the selected container address for up to one minute. |
 | `Client IPv4 DNS interception and Fake-IP route enabled.` | Client routing is enabled. |
 
-Example output for a router at `192.168.88.1` and a USB disk.
+Save the installation path and the panel URL from your report. For example, on a LAN router at `192.168.88.1` the address line looks like this.
 
 ```text
-Universal VPN Core v0.81b installed in usb1-part1/universal-vpn
 Panel from LAN: http://192.168.88.1:19091/
 ```
 
-Keep the path and URL from your own report. If the operation stops, save the first error and [diagnose it](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting) before retrying.
+If setup stops, save the first error and [check the cause](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting#install) before retrying.
 
 <a name="check"></a>
 

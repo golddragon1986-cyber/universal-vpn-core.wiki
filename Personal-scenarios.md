@@ -2,7 +2,7 @@
 
 # Use different scenarios on the same network
 
-A personal scenario gives a device or subnet its own rules, DNS and VPN exit. It requires the 0.8b panel and matching Mihomo on ARMv7 or ARM64. [Check both components](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#check) if you upgraded from 0.77b.
+A personal scenario gives a device or subnet its own rules, DNS and VPN exit. If these controls are missing, [check the panel and Mihomo together](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#check).
 
 ## Laptop and TV on the same server
 
@@ -44,7 +44,7 @@ A provider scenario uses its profile by default. A built-in scenario remembers t
 
 A task owned by a personal scenario runs once for its active group. Switching the channel affects only that group. When the task changes the scenario, the new scenario takes ownership. An empty group stays idle. Tasks without an owner remain global, and subscriptions are shared.
 
-To remove an assignment select **Default scenario** and apply the draft. Remove dependent assignments before disabling a required profile or reverting to 0.77b. Keep a [compatible backup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore).
+To remove an assignment select **Default scenario** and apply the draft. Remove dependent assignments before disabling a required profile or reverting to software without personal scenarios. Keep a [compatible backup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore).
 
 ---
 

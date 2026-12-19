@@ -13,7 +13,7 @@ Find your symptom below. If you have an exact error message, search this page fo
 | Script 02 failed | [Readiness checks](#ready) |
 | A site uses the wrong exit | [Client, scenario and path](#route) |
 | DNS returns `198.18.x.x` | [FakeIP](#dns) |
-| Panel 0.8b, image 0.77b | [Expected result after component updates](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#check) |
+| The panel changed but the image did not | [Check the result of a component update](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#check) |
 
 **Changed the VETH subnet?** In all commands below, replace `172.31.41.2` with the current container IPv4. For an interrupted change, check [VETH recovery](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#recovery) first.
 
@@ -28,15 +28,15 @@ Save the first error. Read the message following `Setup failed` before retrying.
 | `Enable container and fetch` | [Check the package and device mode](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). Verify permissions after physical confirmation. |
 | `Multiple suitable ext4 disks` | [Choose a disk manually](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation). |
 | `UPX needs 96 MiB` or `UPX needs 192 MiB` | Check free RAM before download. ARMv7 requires 96 MiB, ARM64 requires 192 MiB. |
-| `uvpn08ram already exists` or `Extraction still in progress` | Inspect Files, Disks and Containers. Leave the RAM disk intact while extraction runs or its owner is unclear. |
+| `already exists` or `Extraction still in progress` | Inspect Files, Disks and Containers. Leave the RAM disk intact while extraction runs or its owner is unclear. |
 | `VETH setup cancelled` | The address prompt was left blank. [Choose a free subnet](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install). |
 | `VETH change in progress` | Wait for completion or cancel a manual request that has not started yet. |
 | `GitHub SHA-256 mismatch or unavailable` or `GitHub size mismatch` | Stop. Check the matching loader and [verify files on a computer](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation). |
-| `Target already exists` or `Clean installation only` | Identify the existing image. Back up before using its own removal script. For stock 0.77b see [Upgrade](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade). |
-| `Could not read the v0.8b release` or `Download failed` | Check router time, DNS and HTTPS access to GitHub. Consider manual installation. |
+| `Target already exists` or `Clean installation only` | Identify the existing image. Back up before using its own removal script. For a running system see [Upgrade](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade). |
+| `Could not read` or `Download failed` | Check router time, DNS and HTTPS access to GitHub. Consider manual installation. |
 | `No independent upstream DNS` | Set a working external IPv4 resolver outside the router and container. |
 | `www-ssl is already configured` or a port conflict | Review [service requirements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). Preserve your existing management access. |
-| `Wrong image` or `Image verification did not complete` | **Do not start the container.** Check architecture, script version and the TAR checksum. |
+| `Wrong image` or `Image verification did not complete` | **Do not start the container.** Check architecture, matching scripts and the TAR checksum. |
 
 <a name="panel"></a>
 
@@ -112,7 +112,7 @@ Replace the hostname in both commands. Close old connections after changing a sc
 - **Disconnects under load.** Compare current and peak cgroup memory, hard limit and out-of-memory kills. [Restore the previous limits](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Core-status#limits).
 - **Editor reports a stale configuration.** Wait for queued tasks, reopen the editor and review current values before repeating only missing changes.
 - **Port forwarding.** Compare a new incoming connection with a separate outbound request from the same LAN server. [Check rule priority](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Rules-and-logs).
-- **Reporting a problem.** Include router model, architecture, RouterOS version, image and panel versions, method, scenario and sanitized error. Exclude credentials, subscription URLs, backups and private domains.
+- **Reporting a problem.** Include router model, architecture, installation method, scenario and sanitized error. Exclude credentials, subscription URLs, backups and private domains.
 
 ---
 

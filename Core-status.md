@@ -4,7 +4,7 @@
 
 Open **System → Core status**. To size a memory limit, check **Container RAM (cgroup)** and its peak. The Overview graph shows a different measurement, the memory attributed to running processes.
 
-![Core status in 0.8b with connection counts, traffic totals and memory usage](images/en/core.png)
+![Core status with connection counts, traffic totals and memory usage](images/en/core.png)
 
 ## Which reading should I use?
 

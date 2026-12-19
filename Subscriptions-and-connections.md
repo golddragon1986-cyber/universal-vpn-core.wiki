@@ -14,7 +14,7 @@ Start with the item your provider sent you. After import, check the server and c
 
 ## Add a subscription
 
-1. Open **VPN → Subscriptions → Add subscription**. Enter a name such as `Home` and the complete HTTPS subscription URL from your provider. Keep the URL private because it may contain an access key.
+1. Open **VPN → Subscriptions → Add subscription**. Paste the full HTTPS URL. Enter a name such as `Home` or leave it blank to use the provider’s name. Keep the link private.
 2. Keep the **Standard** request profile unless the provider requires Happ. **Happ + HWID** also sends a device identifier. Leave **Mihomo** selected as the client included in the release.
 3. Select **Save and apply**. Check the queue and expand the subscription to inspect the imported servers.
 

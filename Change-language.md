@@ -17,7 +17,7 @@ The change takes effect immediately. There is no need to apply the draft or rest
 
 ![In Russian, select EN to the right of the queue](images/language.png)
 
-**If the language resets**, open the same panel address in the same browser profile and allow site storage. Other browsers and devices remember their own selection. Server names and configuration values stay as entered. Some messages in 0.8b remain in Russian.
+**If the language resets**, open the same panel address in the same browser profile and allow site storage. Other browsers and devices remember their own selection. Server names and configuration values stay as entered. Some messages may remain in Russian.
 
 | English | Русский |
 |---|---|

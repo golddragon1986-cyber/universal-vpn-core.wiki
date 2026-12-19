@@ -124,8 +124,8 @@ RouterOS обновит служебные адреса, правила и ма�
 
 В этой же сессии терминала выполните **один** из двух вариантов.
 
-- При [автоматической установке](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка) выполните команду для обычного или UPX-образа. Загрузчик повторно проверит сеть после скачивания файлов и сам выполнит установку и запуск.
-- При [ручной установке](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Ручная-установка#import) импортируйте `01-install.rsc` из каталога 0.8b. Подставьте свой путь.
+- При [автоматической установке](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) выполните команду для обычного или UPX-образа. Загрузчик повторно проверит сеть после скачивания файлов и сам выполнит установку и запуск.
+- При [ручной установке](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Ручная-установка#import) импортируйте `01-install.rsc` из папки выбранного комплекта. Подставьте свой путь.
 
 ```routeros
 /import file-name="usb1-part1/universal-vpn/01-install.rsc"

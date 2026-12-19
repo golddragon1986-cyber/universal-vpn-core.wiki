@@ -24,7 +24,7 @@ If the service subnet conflicts with another network, [change VETH](https://gith
 
 ![The VPN step before the first subscription is added](images/en/vpn-start.png)
 
-- **Subscription URL.** Open **Subscriptions → Add subscription**. Enter a name such as `Home` and the provider's full HTTPS URL. Keep Mihomo as the client and select **Save and apply**.
+- **Subscription URL.** Open **Subscriptions → Add subscription**. Paste the provider’s full HTTPS URL. Enter a name such as `Home` or leave it blank. Keep **Mihomo** as the client and select **Save and apply**.
 - **Single URI or file.** Open **Connections → Import connections**. Paste the configuration or choose a file and select **Save and apply**.
 
 Wait for the queue to finish. Expand the subscription, select **Check** for a server and enable it if it responds. **Disable** indicates an enabled server. If **Next** is missing, check the enabled connections, queue and [Core status](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Core-status).

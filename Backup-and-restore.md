@@ -2,7 +2,7 @@
 
 # Back up and restore your settings
 
-[Save a copy](#download)　·　[Restore](#restore)　·　[Python 0.7.3](#legacy)
+[Save a copy](#download)　·　[Restore](#restore)　·　[Legacy imports](#legacy)
 
 Before you replace a disk or reinstall UvpnC, save **two files** on your computer.
 
@@ -53,9 +53,9 @@ If the panel warns about legacy profiles tied to the original volume, keep the p
 
 <a name="legacy"></a>
 
-## Legacy Python panel 0.7.3
+## Import a legacy Python panel backup
 
-A version 2 backup supports a partial import of new HTTPS subscriptions and ordinary Mihomo connections. Select the old file, inspect its contents and counts, add compatible entries to the draft and apply. The file can include unencrypted credentials. Use only a trusted LAN.
+A compatible settings and database backup supports a partial import of new HTTPS subscriptions and ordinary Mihomo connections. Select the old file, inspect its contents and counts, add compatible entries to the draft and apply. The file can include unencrypted credentials. Use only a trusted LAN.
 
 Imported connections remain disabled. Subscription automation stays off. Recreate profiles, scenarios, rules, DNS, tasks and scripts. System files are excluded.
 

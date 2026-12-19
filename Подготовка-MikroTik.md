@@ -2,15 +2,15 @@
 
 # Проверка MikroTik перед установкой
 
-Перед удалением старой установки проверьте архитектуру, свободное место и сеть. Инструкция рассчитана на **RouterOS 7.25.x**. Если у вас штатная 0.77b, её можно [обновить на месте](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Обновление).
+Перед установкой проверьте архитектуру, свободное место и сеть. Сверьте требования к RouterOS с [последним релизом](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest). Если контейнер уже работает, проверьте [возможность обновления](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Обновление).
 
 Подключитесь через WinBox из доверенной локальной сети. Для подтверждения настроек может понадобиться физический доступ к роутеру.
 
 ## 1. Сохраните рабочие настройки
 
-1. В WinBox откройте **Files → Backup**. Задайте имя и пароль шифрования, скачайте файл `.backup` на компьютер. Запишите версию RouterOS. [Инструкция MikroTik](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/).
+1. В WinBox откройте **Files → Backup**. Задайте имя и пароль шифрования, скачайте файл `.backup` на компьютер. Сохраните сведения о роутере вместе с копией. [Инструкция MikroTik](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/).
 2. Если контейнер уже установлен, скачайте [переносимую копию UvpnC](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Резервная-копия) с паролем. Сохраните отдельно пароли, данные подписок, прежний TAR и скрипты. Проверьте, что копии открываются.
-3. Если нужна чистая установка, удалите старую версию только после проверок ниже. Используйте скрипт [установленного образа](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Отключение-и-удаление#migration). Не подключайте к новому образу старый том `/etc/mihomo`.
+3. Если нужна чистая установка, удалите старую установку только после проверок ниже. Используйте скрипт [установленного образа](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Отключение-и-удаление#migration). Не подключайте к новому образу старый том `/etc/mihomo`.
 
 ## 2. Проверьте устройство
 
@@ -23,7 +23,7 @@
 /disk/print detail
 ```
 
-Проверьте `version`, `architecture-name` и `free-memory`. Значение `free-hdd-space` относится к внутренней памяти. Для внешнего диска проверьте свободное место, формат ext4 и доступность в **Files**. [Справка о дисках](https://manual.mikrotik.com/docs/hardware/disks/).
+Проверьте `architecture-name` и `free-memory`. Значение `free-hdd-space` относится к внутренней памяти. Для внешнего диска проверьте свободное место, формат ext4 и доступность в **Files**. [Справка о дисках](https://manual.mikrotik.com/docs/hardware/disks/).
 
 | Архитектура | Обычный образ | UPX |
 |---|---|---|
@@ -36,7 +36,7 @@
 
 ## 3. Включите поддержку контейнеров
 
-1. Если пакет `container` отсутствует или выключен, откройте **System → Packages → Check For Updates**. Выберите `container` для установленной версии RouterOS, нажмите **Enable → Apply Changes** и подтвердите перезагрузку. После загрузки у пакета должна появиться версия без флага `X`. [Установка пакетов MikroTik](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/).
+1. Если пакет `container` отсутствует или выключен, откройте **System → Packages → Check For Updates**. Выберите `container` для вашей RouterOS, нажмите **Enable → Apply Changes** и подтвердите перезагрузку. После загрузки у пакета не должно быть флага `X`. [Установка пакетов MikroTik](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/).
 2. Если в `/system/device-mode/print` уже есть `container: yes` и `fetch: yes`, переходите к проверке сети. Иначе выполните команду ниже.
 
 ```routeros
@@ -68,8 +68,8 @@
 
 **Если сеть `172.31.41.0/24` занята**, [задайте другую подсеть VETH](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сеть-VETH#install) перед запуском загрузчика или скрипта 01. Планировщик RouterOS необязателен. При его отсутствии для последующей смены сети понадобится подтверждение в терминале.
 
-**Дальше** · [Установить одной командой](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка) или [выбрать диск и загрузить файлы вручную](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Ручная-установка).
+**Дальше** · [Установить одной командой](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) или [выбрать диск и загрузить файлы вручную](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Ручная-установка).
 
 ---
 
-[Все инструкции](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Русский)　·　[Установка из GitHub →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка)
+[Все инструкции](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Русский)　·　[Установка из GitHub →](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)

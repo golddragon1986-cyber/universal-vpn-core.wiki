@@ -4,25 +4,25 @@
 
 [Downloads](#download)　·　[Upload](#files)　·　[Import](#import)　·　[Start](#start)
 
-Use your computer to verify the downloads or choose the disk yourself. [Check RouterOS first](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). The router still needs external DNS and `fetch=yes`. For stock 0.77b see [Upgrade](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
+Download files to your computer to check SHA-256 or choose the disk yourself. [Check RouterOS](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik) first. If you have an existing installation, see [Update UvpnC](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
 
 <a name="download"></a>
 
 ## 1. Verify the files
 
-Download [SHA256SUMS](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.8b/SHA256SUMS), all four scripts and **one** TAR from the same [0.8b release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/tag/v0.8b).
+Open the **[latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)** and download [SHA256SUMS](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/SHA256SUMS), the four scripts and **one** TAR. For a consistent set, take all the files from the same **Assets** list.
 
 | File | Purpose |
 |---|---|
-| [01-install.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.8b/01-install.rsc) | Set up the network and verify the image |
-| [02-enable-routing.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.8b/02-enable-routing.rsc) | Check readiness and enable client routing |
-| [03-disable-routing.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.8b/03-disable-routing.rsc) | Turn off redirection while retaining data |
-| [04-uninstall.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.8b/04-uninstall.rsc) | Remove the installation and data with explicit confirmation |
+| [01-install.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/01-install.rsc) | Set up the network and verify the image |
+| [02-enable-routing.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/02-enable-routing.rsc) | Check readiness and enable client routing |
+| [03-disable-routing.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/03-disable-routing.rsc) | Turn off redirection while retaining data |
+| [04-uninstall.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/04-uninstall.rsc) | Remove the installation and data with explicit confirmation |
 
 | Architecture | Standard | UPX |
 |---|---|---|
-| ARMv7 | [armv7.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.8b/universal-vpn-core-armv7.tar) | [armv7-upx.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.8b/universal-vpn-core-armv7-upx.tar) |
-| ARM64 with 4 KiB pages | [arm64.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.8b/universal-vpn-core-arm64.tar) | [arm64-upx.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.8b/universal-vpn-core-arm64-upx.tar) |
+| ARMv7 | [armv7.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/universal-vpn-core-armv7.tar) | [armv7-upx.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/universal-vpn-core-armv7-upx.tar) |
+| ARM64 with 4 KiB pages | [arm64.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/universal-vpn-core-arm64.tar) | [arm64-upx.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/universal-vpn-core-arm64-upx.tar) |
 
 Run this in PowerShell in the download directory and compare each 64-character hash with the matching filename in SHA256SUMS. Stop on any mismatch.
 
@@ -44,13 +44,9 @@ In **WinBox → Files**, create an empty `universal-vpn` folder at the root of y
 
 **UPX.** Leave only the scripts in the persistent directory. There must be a single directory containing `01-install.rsc`. Check the [pre-download thresholds](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). Leave 47 MiB free on disk for ARMv7 or 80 MiB for ARM64 after uploading the scripts.
 
-If `uvpn08ram` is already present, identify its owner before proceeding. Otherwise create a temporary RAM disk.
+For UPX, [download the installation instructions](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/README.md) with the other files. Under **Manual installation** use the exact `/disk add` command supplied there. If that disk name already exists, identify its owner before continuing.
 
-```routeros
-/disk add type=tmpfs slot=uvpn08ram tmpfs-max-size=48M smb-sharing=no media-sharing=no
-```
-
-Once it appears in Files, copy only the selected `-upx.tar` to its root. Keep at least 64 MiB free RAM on ARMv7 or 128 MiB on ARM64 after upload. The temporary disk disappears on reboot.
+Wait for the temporary disk to appear in **Files**. Upload only the selected `-upx.tar` to its root. Leave at least 64 MiB free RAM on ARMv7 or 128 MiB on ARM64. The temporary disk disappears on reboot.
 
 <a name="import"></a>
 
@@ -66,11 +62,7 @@ Wait for **Image verified.** The container is stopped with automatic startup ena
 
 <a name="ram"></a>
 
-**UPX only.** Check that extraction is complete and the temporary disk you created contains only your TAR. Then remove that disk.
-
-```routeros
-/disk remove [find where slot="uvpn08ram" and type="tmpfs" and mount-point="uvpn08ram"]
-```
+**UPX only.** After `Image verified.` confirm extraction has finished and the temporary disk contains only your TAR. Use the `/disk remove` line in the manual installation instructions from the same package. Leave other disks untouched.
 
 <a name="start"></a>
 

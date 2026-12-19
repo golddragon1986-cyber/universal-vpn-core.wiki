@@ -2,15 +2,15 @@
 
 # Check your MikroTik before installing
 
-Check the architecture, storage and network before removing an existing installation. These steps cover **RouterOS 7.25.x**. If stock 0.77b is running, [upgrade it in place](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
+Check the architecture, storage and network before removing anything. Confirm RouterOS compatibility in the [latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest). For a running installation, review [update options](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
 
 Keep a separate WinBox connection over a trusted LAN and make sure you can physically reach the router.
 
 ## 1. Save your settings
 
-1. In **WinBox → Files → Backup**, choose a filename and encryption password. Download the `.backup` file to your computer. Record the RouterOS version. [MikroTik backup guide](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/).
+1. In **WinBox → Files → Backup**, choose a filename and encryption password. Download the `.backup` file to your computer. Keep the router details with the backup. [MikroTik backup guide](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/).
 2. If replacing UvpnC, save a [portable panel backup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore) with its password stored separately. Keep the old image, scripts and details of your subscriptions, DNS and client policies.
-3. Before replacing an older installation, check compatibility below. Only remove the old version with **its own uninstaller** if you have chosen a fresh installation. Use a new empty directory and do not attach the previous `/etc/mihomo` volume.
+3. Before replacing an older installation, check compatibility below. Only remove the existing container with **its own uninstaller** if you have chosen a fresh installation. Use a new empty directory and do not attach the previous `/etc/mihomo` volume.
 
 ## 2. Check hardware and disk space
 
@@ -23,7 +23,7 @@ Run these read-only commands in **New Terminal**.
 /disk/print detail
 ```
 
-Check `version`, `architecture-name`, `free-memory` and `free-hdd-space`. For a removable disk, check its mount point, free space and writable ext4 filesystem. Confirm it appears under **Files**.
+Check `architecture-name`, `free-memory` and `free-hdd-space`. For a removable disk, check its mount point, free space and writable ext4 filesystem. Confirm it appears under **Files**.
 
 | RouterOS architecture | Standard, free disk before download | UPX, free disk and RAM before download |
 |---|---:|---|
@@ -62,4 +62,4 @@ The panel uses HTTP on the LAN. Do not expose port 19091 to the internet. The Ro
 
 ---
 
-[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Install from GitHub →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation)
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Install from GitHub →](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)

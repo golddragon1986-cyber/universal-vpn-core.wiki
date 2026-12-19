@@ -91,7 +91,7 @@ The last two are Cyrillic. Latin `.com` and `.org` are not automatic exceptions.
 
 ## 4. Allow lists
 
-In 0.8b the label **Работа в белые списки** can remain in Russian. Choose it to send explicitly listed services through the router. First confirm that the VPN server itself is reachable.
+The label **Работа в белые списки** can remain in Russian. Choose it to send explicitly listed services through the router. First confirm that the VPN server itself is reachable.
 
 1. In **GeoDAT** search the contents for a domain such as `www.gosuslugi.ru`. Repeat with its real IP address.
 2. Check both in **Rules**. A match in `ru-whitelist-domain` or `ru-whitelist-ip` should go **Via router**. A site outside both sets should use the main route.
