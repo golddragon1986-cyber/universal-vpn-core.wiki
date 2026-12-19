@@ -11,6 +11,8 @@ Choose a working VPN server as the **Main route** first. Then pick a scenario to
 | Keep Russian services on the ISP | [All except Russia via VPN](#outside-ru) | Listed Russian names and networks, plus specific suffixes |
 | Send only allow-listed services through the router | [Allow lists](#whitelist) | Listed domains and IPs |
 
+When [estimating RAM per device](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram-load), count every connection that enters UvpnC, including those it sends via `DIRECT`.
+
 ![Built-in presets, GeoDAT controls and active scenario](images/en/scenarios.png)
 
 ## Activate a scenario

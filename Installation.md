@@ -4,7 +4,7 @@
 
 Prepare RouterOS first, then check the router's free resources and select an image. If UvpnC is already running, follow the [update guide](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
 
-[Quick check](#preflight) · [Container package](#package) · [Device mode](#mode) · [Network](#network) · [Image selection](#choose) · [External storage](#storage) · [Installation](#command) · [Verification](#check)
+[Quick check](#preflight) · [Container package](#package) · [Device mode](#mode) · [Network](#network) · [Image selection](#choose) · [RAM](#ram) · [External storage](#storage) · [Installation](#command) · [Verification](#check)
 
 <a name="start"></a>
 
@@ -28,7 +28,7 @@ Paste this **entire block, including the braces**, into **WinBox → New Termina
   :local ftOK [/system device-mode get fetch]
   :put ("architecture-name: " . [/system resource get architecture-name])
   :put ("free-hdd-space: " . ([/system resource get free-hdd-space] / 1048576) . " MiB")
-  :put ("free-memory: " . ([/system resource get free-memory] / 1048576) . " MiB")
+  :put ("free-memory: " . ([/system resource get free-memory] / 1048576) . " MiB / total-memory: " . ([/system resource get total-memory] / 1048576) . " MiB")
   :put ("package.container: " . [$yn $pkgOK])
   :put ("device-mode: container=" . [$yn $ctOK] . " fetch=" . [$yn $ftOK])
 }
@@ -39,7 +39,7 @@ Paste this **entire block, including the braces**, into **WinBox → New Termina
 ```text
 architecture-name: arm
 free-hdd-space: 50 MiB
-free-memory: 240 MiB
+free-memory: 160 MiB / total-memory: 256 MiB
 package.container: yes
 device-mode: container=yes fetch=yes
 ```
@@ -48,7 +48,8 @@ device-mode: container=yes fetch=yes
 |---|---|
 | `architecture-name` | `arm` means ARMv7, `arm64` means ARM64. Stop if your architecture differs. |
 | `free-hdd-space` | Free internal storage for the image and data. External disks are checked separately. |
-| `free-memory` | Available RAM at the time of the check. UPX uses RAM to stage the archive. |
+| `free-memory` | Free RAM now. Compare it with the installer requirements and the [RAM estimate for your devices](#ram-load). |
+| `total-memory` | Total RAM reported by RouterOS. Some is already in use. |
 | `package.container` | `yes` means the container package is installed and enabled. For `no`, follow [step 2](#package). |
 | `device-mode: container` | Permission to run containers. If `no`, follow [step 3](#mode). |
 | `device-mode: fetch` | Permission to download files and check readiness. Required for manual installation too. If `no`, follow [step 3](#mode). |
@@ -138,10 +139,87 @@ After a reboot, [repeat the quick check](#preflight). Compare `free-hdd-space` a
 
 > **On ARM64, 50 MiB free before installation is below the automatic UPX threshold.** The loader checks for **81 MiB** before download, allowing 1 MiB for scripts. **80 MiB** must remain after copying them. If internal space falls short, the loader looks for a [suitable external drive](#storage).
 
-The [sample check](#preflight) shows ARMv7 with 50 MiB free internally and 240 MiB free RAM. This meets both thresholds for automatic UPX installation. On ARM64 more than 200 MiB of free RAM provides headroom above the 192 MiB minimum.
+The [sample check](#preflight) shows ARMv7 with 50 MiB free on the internal drive and 160 of 256 MiB RAM free. UPX passes both installer checks. Next, [estimate RAM under load](#ram-load).
 
 - **Standard** is preferable when RAM is limited. The loader checks external ext4 storage first and internal storage second.
 - **UPX** saves disk space. The loader checks internal storage first and stages the TAR in RAM. If less than 16 MiB remains internally after extraction, the container stays stopped.
+
+<a name="ram"></a>
+
+### RAM for a fresh installation
+
+Check **`free-memory`** in the [quick check](#preflight). The router needs enough free RAM both to install UvpnC and to [handle your usual traffic](#ram-load). Plan for the larger requirement and leave headroom for RouterOS.
+
+**UPX used the most RAM at first launch.** In the tests, extracting the image from a RAM disk used about **22–26 MiB** of additional RAM. After launch the peak reached **82–97 MiB**. The installer still requires **96 MiB free on ARMv7** or **192 MiB on ARM64** before downloading UPX.
+
+| Stage, MiB | ARM64 standard | ARM64 UPX | ARMv7 standard | ARMv7 UPX |
+|---|---:|---:|---:|---:|
+| TAR download peak | 6.1 | 25.8 | 1.1 | 21.4 |
+| Extraction peak | 30.8 | 26.0 | 29.0 | 21.8 |
+| 31–32 s after launch | 46.9 | 95.1 | 38.7 | 81.8 |
+| **Peak over the entire run** | **48.9** | **97.1** | **38.7** | **81.8** |
+| Peak as a share of 1024 MiB | 4.8% | 9.5% | 3.8% | 8.0% |
+| Free before the test | 310.6 | 311.1 | 715.7 | 717.0 |
+| Free at peak | 261.6 | 214.0 | 677.0 | 635.2 |
+
+Both test routers had **1024 MiB of RAM**. The first four rows show the increase in router RAM usage over the pre-installation baseline. The last two show free RAM. Each build was tested once in `DIRECT` mode without subscriptions. Samples were taken about every 104 ms. Background activity and caching can affect the results.
+
+**ARMv7 with 256 MiB of RAM.** For comparison, the same peaks would account for **15.1%** of total RAM with the standard image and **32.0%** with UPX. These percentages are projections for a smaller router. Check its actual free RAM before installing.
+
+<a name="ram-load"></a>
+
+### RAM by scenario and number of devices
+
+Count devices active at the same time. This estimate assumes **50 simultaneous connections per device**. Add the build’s base RAM to the number of active devices multiplied by the per-device allowance.
+
+| Scenario | Connections reaching UvpnC | RAM per device |
+|---|---:|---:|
+| [Blocked sites via VPN](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios#blocked) | 35% | **5 MiB** |
+| [All except Russia via VPN](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios#outside-ru) | 70% | **9 MiB** |
+| [All traffic via VPN](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios#all) | 100% | **12 MiB** |
+
+The **35%** share is an estimate and **70%** is a preliminary assumption. Both require selective routing. They describe the share of connections entering the container, regardless of how much data they transfer.
+
+> **Check Routes → In container after setup.** If LAN capture sends all connections from those devices to UvpnC, use **100% and 12 MiB per device** even for a selective VPN scenario. Connections that Mihomo then sends via `DIRECT` also use RAM. If you are unsure, start with the 100% estimate.
+
+#### Blocked sites via VPN with 35% of connections captured
+
+At 35%, 12 × 0.35 = 4.2 MiB per device. Round up to **5 MiB**. The table shows estimated RAM in MiB, including the base for each build. Allow extra RAM for GeoDAT, subscriptions and optional VPN clients.
+
+| Active devices | ARMv7 | ARM64 | ARMv7 UPX | ARM64 UPX |
+|---|---:|---:|---:|---:|
+| Base | 40 | 50 | 85 | 100 |
+| 5 | 65 | 75 | 110 | 125 |
+| 10 | 90 | 100 | 135 | 150 |
+| **20** | **140** | **150** | **185** | **200** |
+| 30 | 190 | 200 | 235 | 250 |
+| 50 | 290 | 300 | 335 | 350 |
+
+<details>
+<summary>Connection estimates for a phone, PC and TV at 35%</summary>
+
+| Device | Open connections | Via UvpnC | Extra RAM |
+|---|---:|---:|---:|
+| Phone | 25 | 9 | 2 MiB |
+| Office PC | 60 | 21 | 5 MiB |
+| Busy PC | 120 | 42 | 10 MiB |
+| TV | 20 | 7 | 2 MiB |
+| Average device | 50 | 18 | 4.2 MiB |
+
+Connection counts are rounded to whole numbers. The RAM estimate uses the share before rounding.
+
+</details>
+
+#### Comparing routers with 256 and 1024 MiB of RAM
+
+The chart shows planning estimates for **20 active devices** as a share of total router RAM. Compare the MiB figure with **`free-memory`** before installation. RouterOS and other services already use part of the total.
+
+![At 35%, 70% and 100% capture, ARMv7 needs 140, 220 or 280 MiB with the standard image and 185, 265 or 325 MiB with UPX. ARM64 needs 150, 230 or 290 MiB with the standard image and 200, 280 or 340 MiB with UPX.](images/en/ram-sizing.png)
+
+- **ARMv7 (32-bit), 256 MiB.** With 160 MiB free, the UPX installer passes its RAM check. At 35% capture, however, UPX needs **185 MiB**. The standard image needs **140 MiB**, leaving 20 MiB for everything else. At 100%, both estimates exceed total RAM.
+- **ARM64, 1024 MiB.** With UPX and 35% capture, allow **100 + 20 × 5 = 200 MiB**. With full capture, allow **100 + 20 × 12 = 340 MiB**.
+
+Before setting a hard limit, [check peak container RAM](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Core-status) under normal load and during GeoDAT and subscription updates.
 
 <a name="extra-clients"></a>
 

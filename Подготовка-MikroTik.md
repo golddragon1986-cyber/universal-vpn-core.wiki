@@ -24,7 +24,7 @@
   :local ftOK [/system device-mode get fetch]
   :put ("architecture-name: " . [/system resource get architecture-name])
   :put ("free-hdd-space: " . ([/system resource get free-hdd-space] / 1048576) . " MiB")
-  :put ("free-memory: " . ([/system resource get free-memory] / 1048576) . " MiB")
+  :put ("free-memory: " . ([/system resource get free-memory] / 1048576) . " MiB / total-memory: " . ([/system resource get total-memory] / 1048576) . " MiB")
   :put ("package.container: " . [$yn $pkgOK])
   :put ("device-mode: container=" . [$yn $ctOK] . " fetch=" . [$yn $ftOK])
 }
@@ -61,6 +61,8 @@
 ## 4. Проверьте свободные ресурсы
 
 Используйте первые три строки [короткой проверки](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#preflight). Только для внешнего накопителя дополнительно посмотрите поле `free` в выводе `/disk/print detail`.
+
+Сравните свободную ОЗУ (`free-memory`) с [замерами чистой установки](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#ram) и [оценкой по сценарию и числу активных устройств](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#ram-load).
 
 Для работающего контейнера на обеих архитектурах ориентируйтесь на **50 МиБ с UPX** или **100 МиБ без сжатия**. Сюда входят 15 МиБ на подписки и логи. Для [Xray и sing-box](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#extra-clients) потребуется дополнительное место на диске. Перед установкой проверьте [отдельные требования загрузчика](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#choose).
 

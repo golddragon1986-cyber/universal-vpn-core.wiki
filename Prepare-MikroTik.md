@@ -24,7 +24,7 @@ Run this read-only block in **WinBox → New Terminal**. It returns five lines. 
   :local ftOK [/system device-mode get fetch]
   :put ("architecture-name: " . [/system resource get architecture-name])
   :put ("free-hdd-space: " . ([/system resource get free-hdd-space] / 1048576) . " MiB")
-  :put ("free-memory: " . ([/system resource get free-memory] / 1048576) . " MiB")
+  :put ("free-memory: " . ([/system resource get free-memory] / 1048576) . " MiB / total-memory: " . ([/system resource get total-memory] / 1048576) . " MiB")
   :put ("package.container: " . [$yn $pkgOK])
   :put ("device-mode: container=" . [$yn $ctOK] . " fetch=" . [$yn $ftOK])
 }
@@ -56,6 +56,8 @@ The panel uses HTTP on the LAN. Do not expose port 19091 to the internet. The Ro
 ## 4. Read the available resources
 
 Use the first three lines of the [short check](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#preflight). For external storage only, check `free` in `/disk/print detail`.
+
+For RAM, check both the [fresh installation measurements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram) and the [estimate by scenario and number of active devices](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram-load). Compare each with `free-memory`.
 
 Allow **50 MiB with UPX** or **100 MiB with a standard image** for the running system on either architecture, including 15 MiB for subscriptions and logs. Set aside extra disk space for [Xray and sing-box](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#extra-clients). Before installation, check the [separate installer thresholds](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose).
 

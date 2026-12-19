@@ -17,7 +17,7 @@ Open **System → Core status**. To size a memory limit, check **Container RAM (
 
 **Example.** Processes account for 58 MiB, the container currently uses 84 MiB, and the peak reached 119 MiB. A 100 MiB hard limit would allow current usage but could interrupt the next peak.
 
-Check usage during GeoDAT downloads and subscription refreshes. The [installer thresholds](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation) describe the space needed to install the image. Your working limits depend on your traffic and rules.
+Compare the [RAM estimate for your scenario](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram-load) with actual usage under load and during GeoDAT or subscription updates. The [installer checks](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose) apply only during setup.
 
 <a name="limits"></a>
 
