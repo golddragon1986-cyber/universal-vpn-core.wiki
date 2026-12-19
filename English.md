@@ -4,16 +4,17 @@
 
 UvpnC runs on your MikroTik router. The web panel lets you choose which devices use the VPN, which destinations go through it and which DNS servers answer their requests.
 
-**[Install UvpnC → Latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)**　·　[Installation guide](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation)　·　[Update](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade)
+**[Installation guide for MikroTik →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation)**　·　[Install from latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)　·　[Update](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade)
 
 ## Start with your router
 
 | Current state | What to do |
 |---|---|
-| No installation yet | [Check compatibility](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik) → [Install from GitHub](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) → [Connect a server](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup) |
-| Files downloaded on a computer | [Verify the files and install manually](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation) |
+| New router | [Enable RouterOS features](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#package) → [Choose an image](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose) → [Install](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) |
+| Internal storage is full | [Prepare an external drive](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#storage) · [Install manually](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation) |
 | UvpnC is already running | [Update components or migrate](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade) |
 | The panel was updated but the image stayed the same | [Check which scripts to keep](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#check) |
+| Already installed | [Quick setup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup) · [Check the route](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics) |
 
 ## Set up your network
 

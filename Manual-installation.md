@@ -4,7 +4,7 @@
 
 [Downloads](#download)　·　[Upload](#files)　·　[Import](#import)　·　[Start](#start)
 
-Download files to your computer to check SHA-256 or choose the disk yourself. [Check RouterOS](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik) first. If you have an existing installation, see [Update UvpnC](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
+Before uploading any files, [enable the Container package and device permissions](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#package), then [select the image](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose). Use this method to choose the exact disk or verify the files yourself. For a running installation, see [Update](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
 
 <a name="download"></a>
 
@@ -31,6 +31,8 @@ Get-FileHash -Algorithm SHA256 -Path *.tar,*.rsc | Format-List Path,Hash
 ```
 
 ## 2. Prepare persistent storage
+
+> **Using external storage?** Use a writable ext4 drive with stable power. A reconnect can change the mount point. Verify the volume ID (`fs-uuid`) and original path before starting the container. [Storage checks](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#storage).
 
 In **WinBox → Files**, create an empty `universal-vpn` folder at the root of your chosen ext4 disk. For internal storage use `flash/universal-vpn` if `flash` exists, otherwise `universal-vpn`. Copy the four scripts there. Replace `usb1-part1/universal-vpn` in each command with the actual installation directory.
 

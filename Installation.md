@@ -1,39 +1,146 @@
 **English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка)　|　[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)
 
-# Install from GitHub
+# Install UvpnC on MikroTik
 
-**[Install UvpnC → Latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)**
+Prepare RouterOS first, then check the router's free resources and select an image. If UvpnC is already running, follow the [update guide](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
 
-[Choose an image](#choose)　·　[Command](#command)　·　[Verify](#check)
+[Container package](#package) · [Device mode](#mode) · [Network](#network) · [Image selection](#choose) · [External storage](#storage) · [Installation](#command) · [Verification](#check)
 
-Use this page for a **new installation**. If UvpnC is running, follow [Update UvpnC](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade) instead. The download link above always opens the latest release on GitHub.
+<a name="start"></a>
 
-> Save your [backups](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore) and keep WinBox open over the LAN. The installer redirects client DNS and enables routing after its startup checks.
+## 1. Prepare access to the router
+
+1. Connect to the MikroTik with **WinBox** over a trusted LAN. Keep an independent management connection in case traffic is interrupted.
+2. Open **Files → Backup**, choose a filename and password, and download the `.backup` file to your computer. When replacing an existing installation, also save a [panel backup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore).
+3. Make sure you can reach the router physically. Installing a package and enabling restricted features may require a reboot and physical confirmation.
+
+Open **WinBox → New Terminal** and run these read-only commands.
+
+```routeros
+/system/resource/print
+/system/package/print where name="container"
+/system/device-mode/print
+```
+
+Look for `architecture-name` in the first report. The images in this guide support `arm` and `arm64`. Stop if your router reports another architecture. ARM64 also requires **4 KiB kernel pages**. The architecture name alone does not confirm the page size.
+
+<a name="package"></a>
+
+## 2. Install the Container package
+
+Open **System → Packages** and check the `container` entry.
+
+| Package state | Action |
+|---|---|
+| Installed and enabled | Continue to [step 3](#mode). |
+| Installed but disabled, with the `X` flag | Select the package, choose **Enable → Apply Changes** and confirm the reboot. |
+| Missing | Select **Check For Updates**, wait for the package list, select `container` and choose **Enable → Apply Changes**. Confirm download and reboot. |
+
+If the router cannot download it, open [MikroTik Downloads](https://mikrotik.com/download) on your computer. Select **Extra packages** matching the installed RouterOS build and CPU architecture. Extract the `container-…npk` file, upload it to the root of **Files** and use **System → Reboot**.
+
+Reconnect and verify the installed package.
+
+```routeros
+/system/package/print where name="container"
+```
+
+Expect an installed `container` package without the `X` flag. If it is missing, check the router log, NPK compatibility and free space. [MikroTik package guide](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/).
+
+<a name="mode"></a>
+
+## 3. Allow Container and Fetch in device mode
+
+The package provides container support. RouterOS must also allow container execution and file downloads.
+
+```routeros
+/system/device-mode/print
+```
+
+If both `container: yes` and `fetch: yes` are present, continue to [network checks](#network). Otherwise run the following command once.
+
+```routeros
+/system/device-mode/update container=yes fetch=yes
+```
+
+1. Read the router's prompt and the time limit for physical confirmation.
+2. Follow the prompt for your device. It may ask for a brief **Mode** or **Reset** button press while the router is running, or a power cycle. Do not hold Reset during startup.
+3. After the router restarts, repeat `/system/device-mode/print`. Confirm both permissions now read `yes`.
+
+> A normal software **Reboot** cancels a pending device-mode change. You do not need to enable the scheduler just to install UvpnC. [MikroTik device mode guide](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/).
+
+<a name="network"></a>
+
+## 4. Check network settings
+
+```routeros
+/interface/list/member/print
+/ip/address/print
+/system/clock/print
+/ip/dns/print
+/ip/service/print detail where name="www-ssl"
+/ip/route/print where dst-address="198.18.0.0/16" or dst-address="172.31.41.0/24"
+```
+
+- **LAN and WAN.** The `LAN` list needs the trusted interface holding the router's LAN IP. If that address is on a bridge, include the bridge itself. The internet-facing interface belongs in `WAN`.
+- **Clock and DNS.** Check the time, HTTPS access to GitHub and an external IPv4 resolver in `servers` or `dynamic-servers`. The router's DNS must work independently of the new container.
+- **Subnets.** Reserve `198.18.0.0/16` for FakeIP. If `172.31.41.0/24` overlaps another network, [set the VETH addresses](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install) in the same terminal before running the installer.
+- **Management.** TCP ports 19091 and 8443 must be free. The script expects `www-ssl` disabled with default settings. If it is in use, [resolve the conflict](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik#access) while keeping your existing management access. Do not expose the panel to the internet.
 
 <a name="choose"></a>
 
-## 1. Choose a package
+## 5. Choose the image by architecture and available resources
 
-| Package | Free resources before download | Storage selection |
-|---|---|---|
-| Standard | 256 MiB disk for ARMv7 or 320 MiB for ARM64 | Prefers a writable external ext4 disk |
-| UPX on ARMv7 | 48 MiB disk and 96 MiB RAM | Prefers internal storage |
-| UPX on ARM64 | 81 MiB disk and 192 MiB RAM | Prefers internal storage |
+After any reboots, open **System → Resources** or run the commands below.
 
-The standard image prefers external ext4 storage. UPX uses a temporary RAM disk for the TAR. For a particular drive use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation). Check requirements in the release before starting.
+```routeros
+/system/resource/print
+/disk/print detail
+```
+
+Use **free space**, not total capacity. Check `free-hdd-space` for internal storage and `free-memory` for RAM. For an external disk, check `free` in the disk report. The table shows the automatic installer's thresholds **before download**, in MiB.
+
+> **When to choose UPX.** If the router has **more than 80 MiB free on internal storage** and **more than 200 MiB free RAM**, consider UPX for internal installation. On ARM64, check that at least **81 full MiB** are free on disk. Leave headroom for subscriptions, rule sets and VPN traffic.
+
+| `architecture-name` | Matching image | Standard | UPX |
+|---|---|---|---|
+| `arm` | ARMv7, 32-bit | 256 MiB disk | 48 MiB disk and 96 MiB RAM |
+| `arm64` | ARM64, 4 KiB pages | 320 MiB disk | 81 MiB disk and 192 MiB RAM |
+
+The UPX recommendation above allows extra RAM beyond the minimum. The standard loader has no separate RAM cutoff at download time. The running container still needs memory.
+
+- **Standard** is a good choice when disk space is plentiful and RAM is limited. The loader prefers a suitable external ext4 disk, then checks internal storage.
+- **UPX** uses less disk space and stages the archive in RAM. The loader checks internal storage first. If less than 16 MiB remains after extraction on internal storage, the container stays stopped.
+
+![Three examples of image selection based on free storage and RAM](images/en/install-choice.png)
+
+<a name="storage"></a>
+
+## 6. If internal storage is insufficient
+
+**If no suitable image fits internally, use a writable external ext4 drive.** An external drive does not add RAM. If UPX fails the RAM check, consider a standard image on the external drive.
+
+> **External storage can interrupt service.** A USB disconnect or loss of power can make the container files unavailable. Reconnecting can change the RouterOS slot or mount point. Replacing or reformatting the volume can also change the filesystem ID (`fs-uuid`). If the path or volume no longer matches, the container may fail to start and clients can lose VPN and DNS.
+
+1. In **Disks** or `/disk/print detail` confirm `fs=ext4`, `mount-read-only=no` and sufficient free space. Record `mount-point` and `fs-uuid`. Check the same directory in **Files**, for example `usb1-part1`.
+2. Use a reliable power supply and connection. Keep the drive attached while the container is running. To choose between several suitable disks, follow [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#files).
+3. After reconnecting, compare the filesystem ID and mount point with the values you recorded. Check for `rootfs` and `data` under the original `universal-vpn` directory. If anything differs, [check the drive and path](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting#disk) before restarting.
+
+MikroTik recommends fast external storage for containers. See [container storage guidance](https://manual.mikrotik.com/docs/containers/) and [stable mount points](https://manual.mikrotik.com/docs/hardware/disks/).
 
 <a name="command"></a>
 
-## 2. Get the command from GitHub
+## 7. Run the fresh installer
 
-1. [Check your router](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). Leave the target path `universal-vpn` free. If `172.31.41.0/24` is in use, [choose a VETH subnet](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install) first.
-2. Open the **[latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)**. Find **Fresh installation** or **Чистая установка**. Skip the upgrade command at the top if setting up a new container.
-3. Copy **one complete line** for either **Standard** (Обычный образ) or **UPX**, including its braces. Paste it into **WinBox → New Terminal** on the router.
-4. The loader detects the architecture. If it reports a network conflict, choose a free subnet. An empty container address cancels installation.
+**[Open the latest release and choose a command →](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)**
 
-Use the command exactly as published. The loader, filenames and temporary disk must match the release. [Download the full instructions](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/README.md).
+1. Find **Чистая установка** (Fresh installation) in the release notes. Check the requirements against your selected image. The target directory `universal-vpn` must not already exist. The loader creates it.
+2. Copy **one complete line**, including the braces, from **Обычный образ** (Standard) or **UPX**. The automatic loader detects the architecture. If you have already downloaded the files to your computer, use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation).
+3. Paste the command into **WinBox → New Terminal** and press Enter. If VETH conflicts with another network, supply a free subnet. An empty response to the container address prompt cancels installation.
+4. Wait for extraction, startup and the DNS test. Leave power and storage connected. The automatic loader runs scripts 01 and 02 for you.
 
-## 3. Wait for completion
+After the readiness checks, the installer enables client DNS redirection and the FakeIP route. Save the installation path and the `Panel from LAN` line. On failure, record the first error and [check the cause](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting#install).
+
+### Wait for the installer report
 
 The loader checks file sizes and the SHA-256 values in GitHub metadata. Script 01 checks the extracted image ID. To verify the actual files on a computer, use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation).
 
@@ -55,7 +162,7 @@ If setup stops, save the first error and [check the cause](https://github.com/go
 
 <a name="check"></a>
 
-## Check the installation
+## 8. Verify the container and open the panel
 
 These commands also apply after a manual install.
 

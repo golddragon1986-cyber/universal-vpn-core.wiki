@@ -2,7 +2,7 @@
 
 # Проверка MikroTik перед установкой
 
-Перед установкой проверьте архитектуру, свободное место и сеть. Сверьте требования к RouterOS с [последним релизом](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest). Если контейнер уже работает, проверьте [возможность обновления](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Обновление).
+**[Откройте пошаговую установку](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка)** для настройки с нуля. Эту памятку можно использовать для проверки уже настроенной RouterOS.
 
 Подключитесь через WinBox из доверенной локальной сети. Для подтверждения настроек может понадобиться физический доступ к роутеру.
 
@@ -12,40 +12,21 @@
 2. Если контейнер уже установлен, скачайте [переносимую копию UvpnC](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Резервная-копия) с паролем. Сохраните отдельно пароли, данные подписок, прежний TAR и скрипты. Проверьте, что копии открываются.
 3. Если нужна чистая установка, удалите старую установку только после проверок ниже. Используйте скрипт [установленного образа](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Отключение-и-удаление#migration). Не подключайте к новому образу старый том `/etc/mihomo`.
 
-## 2. Проверьте устройство
+## 2. Проверьте пакет и разрешения
 
-Откройте **WinBox → New Terminal**. Следующие команды только показывают состояние роутера.
+Выполните команды в **WinBox → New Terminal**.
 
 ```routeros
-/system/resource/print
-/system/package/print where name=container
+/system/package/print where name="container"
 /system/device-mode/print
-/disk/print detail
 ```
 
-Проверьте `architecture-name` и `free-memory`. Значение `free-hdd-space` относится к внутренней памяти. Для внешнего диска проверьте свободное место, формат ext4 и доступность в **Files**. [Справка о дисках](https://manual.mikrotik.com/docs/hardware/disks/).
+- Пакет `container` должен быть установлен и включён. Если его нет или стоит флаг `X`, [установите или включите пакет](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#package).
+- В режиме устройства нужны `container: yes` и `fetch: yes`. Если они отключены, [включите функции и подтвердите изменение на роутере](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#mode). После перезагрузки проверьте настройки повторно.
 
-| Архитектура | Обычный образ | UPX |
-|---|---|---|
-| `arm` (ARMv7) | 256 МиБ на диске | 48 МиБ на диске и 96 МиБ ОЗУ |
-| `arm64` | 320 МиБ на диске | 81 МиБ на диске и 192 МиБ ОЗУ |
+<a name="access"></a>
 
-**Для ARM64 нужны страницы памяти ядра 4 КиБ.** По одному названию архитектуры размер страницы определить нельзя.
-
-В таблице приведены требования до автоматической загрузки. Если хватает места, берите обычный образ. UPX экономит место на диске, но может потребовать больше памяти во время работы.
-
-## 3. Включите поддержку контейнеров
-
-1. Если пакет `container` отсутствует или выключен, откройте **System → Packages → Check For Updates**. Выберите `container` для вашей RouterOS, нажмите **Enable → Apply Changes** и подтвердите перезагрузку. После загрузки у пакета не должно быть флага `X`. [Установка пакетов MikroTik](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/).
-2. Если в `/system/device-mode/print` уже есть `container: yes` и `fetch: yes`, переходите к проверке сети. Иначе выполните команду ниже.
-
-```routeros
-/system/device-mode/update container=yes fetch=yes
-```
-
-Физически подтвердите изменение в отведённое время по подсказке RouterOS. Обычная программная перезагрузка отменит запрос. После перезапуска снова проверьте оба значения. [Как подтвердить изменение device mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/).
-
-## 4. Проверьте сеть и доступ
+## 3. Проверьте сеть и доступ
 
 ```routeros
 /system/clock/print
@@ -68,7 +49,18 @@
 
 **Если сеть `172.31.41.0/24` занята**, [задайте другую подсеть VETH](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сеть-VETH#install) перед запуском загрузчика или скрипта 01. Планировщик RouterOS необязателен. При его отсутствии для последующей смены сети понадобится подтверждение в терминале.
 
-**Дальше** · [Установить одной командой](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) или [выбрать диск и загрузить файлы вручную](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Ручная-установка).
+## 4. Проверьте свободные ресурсы
+
+```routeros
+/system/resource/print
+/disk/print detail
+```
+
+Сверьте `architecture-name`, `free-hdd-space` и `free-memory` с [таблицей выбора образа](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#choose). Если внутри свободно больше 80 МиБ и свободной ОЗУ больше 200 МиБ, можно выбрать UPX. Для ARM64 на диске нужно минимум 81 МиБ. Если подходящий образ не помещается внутри, нужен внешний носитель ext4 с доступом на запись.
+
+> **При установке на внешний накопитель** используйте ext4 и стабильное питание. После переподключения может измениться путь к тому. Перед запуском сверьте идентификатор (`fs-uuid`) и исходный каталог. [Проверка диска](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#storage).
+
+[Перейти к установке](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#command) · [Установить из последнего релиза](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)
 
 ---
 

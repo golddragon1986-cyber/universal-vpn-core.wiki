@@ -2,7 +2,7 @@
 
 # Check your MikroTik before installing
 
-Check the architecture, storage and network before removing anything. Confirm RouterOS compatibility in the [latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest). For a running installation, review [update options](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
+**[Open the step-by-step installation guide](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation)** for the full setup. Use this checklist when reviewing an existing RouterOS configuration.
 
 Keep a separate WinBox connection over a trusted LAN and make sure you can physically reach the router.
 
@@ -12,37 +12,21 @@ Keep a separate WinBox connection over a trusted LAN and make sure you can physi
 2. If replacing UvpnC, save a [portable panel backup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore) with its password stored separately. Keep the old image, scripts and details of your subscriptions, DNS and client policies.
 3. Before replacing an older installation, check compatibility below. Only remove the existing container with **its own uninstaller** if you have chosen a fresh installation. Use a new empty directory and do not attach the previous `/etc/mihomo` volume.
 
-## 2. Check hardware and disk space
+## 2. Verify the package and device mode
 
-Run these read-only commands in **New Terminal**.
+Run these commands in **WinBox → New Terminal**.
 
 ```routeros
-/system/resource/print
-/system/package/print where name=container
+/system/package/print where name="container"
 /system/device-mode/print
-/disk/print detail
 ```
 
-Check `architecture-name`, `free-memory` and `free-hdd-space`. For a removable disk, check its mount point, free space and writable ext4 filesystem. Confirm it appears under **Files**.
+- The installed `container` package must be enabled. If missing or disabled, [install or enable it](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#package).
+- Both `container` and `fetch` must read `yes`. Otherwise [enable the features and confirm physically](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#mode). Recheck them after the reboot.
 
-| RouterOS architecture | Standard, free disk before download | UPX, free disk and RAM before download |
-|---|---:|---|
-| `arm` (ARMv7) | 256 MiB | 48 MiB disk and 96 MiB RAM |
-| `arm64` | 320 MiB | 81 MiB disk and 192 MiB RAM |
+<a name="access"></a>
 
-Both ARM64 images require a **4 KiB kernel page size**. The architecture name alone does not establish page size. Standard images are preferable where disk space permits. UPX saves storage and may use more RAM at runtime. Allow extra headroom for traffic, lists and subscriptions.
-
-## 3. Enable container support
-
-Use **System → Packages → Check For Updates** to install or enable the matching `container` package. Apply the changes and reboot if requested. Verify it is enabled. [RouterOS packages](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/).
-
-If either `container` or `fetch` is disabled in device mode, run the following command and follow the physical confirmation prompt within its time limit. A regular software reboot cancels the request. Verify the result after startup. [Device mode instructions](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/).
-
-```routeros
-/system/device-mode/update container=yes fetch=yes
-```
-
-## 4. Check network settings
+## 3. Check network settings
 
 ```routeros
 /system/clock/print
@@ -59,6 +43,19 @@ If either `container` or `fetch` is disabled in device mode, run the following c
 - **Management.** TCP 19091 and 8443 must be free. The installer expects `www-ssl` disabled on its default port 443, with no certificate or address restrictions. Keep existing administrative access intact if there is a conflict. The installer configures HTTPS REST on 8443 for the container IP only.
 
 The panel uses HTTP on the LAN. Do not expose port 19091 to the internet. The RouterOS scheduler is optional.
+
+## 4. Read the available resources
+
+```routeros
+/system/resource/print
+/disk/print detail
+```
+
+Read `architecture-name`, `free-hdd-space` and `free-memory`. Use the [image selection table](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose). With more than 80 MiB free internally and more than 200 MiB free RAM, consider UPX. ARM64 needs at least 81 MiB of free disk space. If no suitable image fits internally, use a writable external ext4 drive.
+
+> **Using external storage?** Use a writable ext4 drive with stable power. A reconnect can change the mount point. Verify the volume ID (`fs-uuid`) and original path before starting the container. [Storage checks](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#storage).
+
+[Continue to installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#command) · [Install from the latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)
 
 ---
 

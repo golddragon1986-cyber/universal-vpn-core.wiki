@@ -9,6 +9,7 @@ Find your symptom below. If you have an exact error message, search this page fo
 | Symptom | Check |
 |---|---|
 | Installation stopped | [Installer errors](#install) |
+| The disk was reconnected and UvpnC stopped | [Check the volume ID and paths](#disk) |
 | Panel or RouterOS access is unavailable | [Container, disk and REST](#panel) |
 | Script 02 failed | [Readiness checks](#ready) |
 | A site uses the wrong exit | [Client, scenario and path](#route) |
@@ -37,6 +38,25 @@ Save the first error. Read the message following `Setup failed` before retrying.
 | `No independent upstream DNS` | Set a working external IPv4 resolver outside the router and container. |
 | `www-ssl is already configured` or a port conflict | Review [service requirements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). Preserve your existing management access. |
 | `Wrong image` or `Image verification did not complete` | **Do not start the container.** Check architecture, matching scripts and the TAR checksum. |
+
+<a name="disk"></a>
+
+## The container stopped after reconnecting a drive
+
+Keep a separate LAN connection to WinBox. If clients have lost internet access, check [recovery](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal#disable). Do not start a fresh install or format the drive.
+
+```routeros
+/disk/print detail
+/container/print proplist=name,interface,root-dir,mountlists where name="universal-vpn-core"
+/container/mounts/print detail where list="uvpn-main"
+```
+
+1. Match the drive to the saved `fs-uuid`. Confirm that it is mounted, writable and visible under **Files**.
+2. Compare `mount-point` with the prefix of `root-dir` and the data mount source. For example, `usb2-part1` will not satisfy paths that still begin with `usb1-part1`.
+3. If the ID matches but the path changed, restore the original mount point for that drive before starting. If the ID differs, identify the correct volume and verify its data first. Do not point the container at an empty directory.
+4. Check `universal-vpn/rootfs` and `universal-vpn/data`. Once the paths and volume match, [start the verified container](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal#enable) and test DNS from a client. Only re-enable interception if you previously disabled it.
+
+[RouterOS disk and mount point settings](https://manual.mikrotik.com/docs/hardware/disks/).
 
 <a name="panel"></a>
 
