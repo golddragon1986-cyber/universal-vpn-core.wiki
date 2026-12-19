@@ -124,8 +124,6 @@ Including the allowance, ARM64 uses about **47.30 MiB** with UPX or **92.86 MiB*
 
 ![Plan for 50 MiB with UPX or 100 MiB with a standard image, including a 15 MiB allowance](images/en/install-choice.png)
 
-**Examples from running routers.** The **Overview → System → Container size** field showed **84.9 MiB** on ARM64 (RB5009) and **73.9 MiB** on ARMv7 (RB4011) with standard images. These readings already include working files. Do not add the full 15 MiB allowance again.
-
 ### Free space required by the installer
 
 After a reboot, [repeat the quick check](#preflight). Compare `free-hdd-space` and `free-memory` with these **pre-download minimums**. For external storage check the drive’s own free space.
