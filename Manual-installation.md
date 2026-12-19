@@ -40,7 +40,7 @@ In **WinBox → Files**, create an empty `universal-vpn` folder at the root of y
 
 ## 3. Upload the TAR
 
-For the installed system, [plan for 50 MiB with UPX or 100 MiB with a standard image](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose). Both estimates include 15 MiB for subscription data and logs. The free-space checks below apply during installation.
+For the installed system, [plan for 50 MiB with UPX or 100 MiB with a standard image](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose). Both estimates include 15 MiB for subscription data and logs. Set aside extra disk space for [Xray and sing-box](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#extra-clients). The free-space checks below apply during installation.
 
 ![Standard and UPX file locations for ARM64](images/en/files.png)
 

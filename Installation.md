@@ -111,7 +111,7 @@ Check the last line. If both permissions read `yes`, continue to [step 4](#netwo
 
 ### Disk space after installation
 
-**Plan for 50 MiB with UPX or 100 MiB with a standard image** on both ARM64 and ARMv7. These estimates include **15 MiB for subscription data and logs**. Allow more space for large rule sets or growing logs.
+**Plan for 50 MiB with UPX or 100 MiB with a standard image** on both ARM64 and ARMv7. These estimates include **15 MiB for subscription data and logs**. Set aside extra space for [Xray or sing-box](#extra-clients), large rule sets and growing logs.
 
 Approximate installed sizes before adding user data
 
@@ -142,6 +142,27 @@ The [sample check](#preflight) shows ARMv7 with 50 MiB free internally and 240 M
 
 - **Standard** is preferable when RAM is limited. The loader checks external ext4 storage first and internal storage second.
 - **UPX** saves disk space. The loader checks internal storage first and stages the TAR in RAM. If less than 16 MiB remains internally after extraction, the container stays stopped.
+
+<a name="extra-clients"></a>
+
+### Extra disk space for Xray and sing-box
+
+Mihomo is included. Install **Xray** and **sing-box** separately under **Components**. The panel installs the same client binaries on standard and UPX images. Sizes vary by release.
+
+| Client | Architecture | Download | Installed | Free before install |
+|---|---|---:|---:|---:|
+| Xray | ARM64 | 14.5 MiB | 31.4 MiB | **54 MiB** |
+| Xray | ARMv7 | 15.2 MiB | 32.9 MiB | **57 MiB** |
+| sing-box | ARM64 | 27.2–28.7 MiB | 75.5–83.0 MiB | **111–120 MiB** |
+| sing-box | ARMv7 | 27.4 MiB | 71.1 MiB | **107 MiB** |
+
+Compare the last column with the free space on the container drive **after installing UvpnC**. For sing-box on ARM64, we measured two builds. Allow **120 MiB** to cover either one.
+
+During installation from GitHub, the panel needs space for the archive and the extracted client at the same time, plus **8 MiB** of free space. The last column rounds this total up to the next MiB. The panel deletes the archive after extraction and may keep the previous client for rollback after an update.
+
+Together the two installed clients take about **104 MiB on ARMv7** or **107–115 MiB on ARM64** in addition to UvpnC. This excludes rollback copies.
+
+On a **64 MiB** drive, neither client has enough room to install through the panel. On **128 MiB** with UPX, check the free space for Xray against the table. For sing-box or both clients, choose a [larger drive](#storage).
 
 <a name="storage"></a>
 
