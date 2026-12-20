@@ -1,40 +1,63 @@
 **English** · [Русский](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Русский)
 
-# UvpnC user guide
+# UvpnC on MikroTik
 
-UvpnC runs on your MikroTik router. The web panel lets you choose which devices use the VPN, which destinations go through it and which DNS servers answer their requests.
+**Universal VPN Core** runs Mihomo in a RouterOS container. Add your VPN subscription or server once. From the web panel you can route an entire network, a single device or just a few sites through the VPN.
 
-**[Installation guide for MikroTik →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation)**　·　[Install from latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)　·　[Update](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade)
+**[Install UvpnC →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation)**　·　[Quick setup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup)　·　[Check a route](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics)　·　[Panel language](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Change-language)
 
-## Start with your router
+![The same site opens through Helsinki on a laptop and directly through the ISP on a TV](images/en/lan-routing.png)
 
-| Current state | What to do |
+<a name="start"></a>
+
+## From a new router to your first connection
+
+1. **Check the router.** Run the [WinBox check](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#preflight) for ARMv7 or ARM64. Compare [standard and UPX images](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose) and [estimate RAM for your devices](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram-chart).
+2. **Install the container.** Follow the [RouterOS checklist](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik), back up your settings and run one [fresh-install command](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest). To choose a specific drive, use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation).
+3. **Connect your VPN.** Open the address printed by the installer. In [Quick setup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup#vpn), [add a subscription or server](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Subscriptions-and-connections), test the connection and enable it. Select the server as the **Main route**, choose a [scenario](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios) and apply.
+4. **Verify the result.** Open a site on the test device. Go to [Diagnostics → Active connections](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics#monitor), find the device by IP and select **Path**. Check the rule and the server that handled the request.
+
+<details>
+<summary><strong>Find the current route, traffic and memory usage on Overview</strong></summary>
+
+![Overview with a selected VPN server, scenario and resource charts](images/en/overview.png)
+
+**Current scenario** shows the main route and the rules in use. If the route is `DIRECT`, select a VPN server first. **Router load** shows CPU, router RAM and container RAM. [Read the memory figures](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Core-status).
+
+</details>
+
+<a name="example"></a>
+
+## Why the laptop and TV take different routes
+
+In the example above, both devices have **Helsinki** as their main route. The **scenario** decides when to use it. Try a site outside the block lists.
+
+![Client settings showing Helsinki for both devices and a different scenario for each](images/en/personal-table.png)
+
+- **Laptop · `192.168.88.35`.** Its [personal scenario](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Personal-scenarios) sends all external traffic through the VPN. The site sees the Helsinki exit address.
+- **TV · `192.168.88.45`.** It inherits [Blocked sites via VPN](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios#blocked). The site is outside the lists, so the TV reaches it through your ISP.
+
+Want to compare two devices before opening the site? In [Packet tracer](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics#trace), keep the destination fixed and change only the client IP. The tracer evaluates the rules without contacting the site.
+
+<details>
+<summary><strong>Compare the four built-in scenarios</strong></summary>
+
+![How the four built-in scenarios route a request when a rule matches or misses](images/en/choice.png)
+
+[All traffic](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios#all) · [Blocked sites](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios#blocked) · [All except Russia](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios#outside-ru) · [Allow lists](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios#whitelist)
+
+</details>
+
+## More ways to configure your network
+
+| Task | Guide |
 |---|---|
-| New router | [Enable RouterOS features](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#package) → [Choose an image](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose) → [Install](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) |
-| Internal storage is full | [Prepare an external drive](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#storage) · [Install manually](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation) |
-| UvpnC is already running | [Update components or migrate](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade) |
-| The panel was updated but the image stayed the same | [Check which scripts to keep](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade#check) |
-| Already installed | [Quick setup](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup) · [Check the route](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics) |
+| Give a device its own route or DNS | [Find it in DHCP](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Clients-and-DNS#dhcp) · [Check its DNS policy](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Clients-and-DNS#dns) |
+| Open one site directly | [Find the matching rule](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Rules-and-logs#match) · [Add an exception](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Rules-and-logs#example) |
+| The container subnet overlaps your LAN | [Change the VETH subnet](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network) |
+| Internal storage is full | [Prepare an external drive](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#storage) |
+| Traffic takes an unexpected route | [Trace the request](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics) · [Inspect the connection log](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Rules-and-logs#logs) |
 
-## Set up your network
+## Maintenance and recovery
 
-- **VPN access.** [Add a subscription or server](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Subscriptions-and-connections), [choose a built-in scenario](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios) and [check the actual exit](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics).
-- **Individual devices.** [Find a client by IP or DHCP](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Clients-and-DNS), [assign personal rules](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Personal-scenarios) or [check DNS](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Clients-and-DNS#dns).
-- **Exceptions.** [Let one site use your ISP](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Rules-and-logs#example) or [move the container to another subnet](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network).
-- **Interface.** [Switch the panel between English and Russian](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Change-language).
-
-## Maintain or recover an installation
-
-[Core status and memory](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Core-status) · [Backup and restore](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore) · [Troubleshooting](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting) · [Disable routing or uninstall](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal)
-
-## Read the Overview page
-
-![The current route, active scenario, traffic and system status](images/en/overview.png)
-
-Use **Current scenario** to check the selected route. Under **System**, the **Panel** and **Image** links open the corresponding GitHub releases. The screenshots use sample data.
-
-The **main route** is the exit, such as a VPN server. The **scenario** decides which requests use that exit. If the main route is Direct, choosing a VPN scenario alone will still send traffic directly.
-
-![Which exit each of the four supplied scenarios uses for matched and unmatched traffic](images/en/choice.png)
-
-[Compare scenarios](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios) · [Downloads and release notes](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)
+[Backup and restore](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore) · [Update UvpnC](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade) · [Core status and RAM](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Core-status) · [Troubleshooting](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting) · [Restore direct access](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal#disable) · [Uninstall](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal#uninstall)

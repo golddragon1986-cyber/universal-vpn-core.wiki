@@ -2,26 +2,34 @@
 
 # Universal VPN Core for MikroTik
 
-Route a whole network, one device or selected sites through your VPN on MikroTik.
+UvpnC runs Mihomo on your router. Add your VPN subscription or server in the web panel, then choose which devices and sites use it. No VPN app is needed on the devices.
 
-**[Step-by-step installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation) · [Пошаговая установка](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка)**
+**[Install on MikroTik →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation)**　·　[Connect your first server](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Quick-setup)　·　[Choose a scenario](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios)
 
-[Install UvpnC → Latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) · [Установить → последний релиз](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)
+UvpnC запускает Mihomo в контейнере RouterOS. Добавьте подписку или сервер в веб-панели и выберите, каким устройствам и сайтам нужен VPN. Приложения на телефонах, компьютерах и телевизорах не потребуются.
 
-![The laptop uses a VPN while the TV reaches the internet through the local ISP](images/en/lan-routing.png)
+**[Установка на MikroTik →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка)**　·　[Первое подключение](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Быстрая-настройка)　·　[Выбор сценария](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Сценарии)
 
-## Where to start
+![A laptop connects through Helsinki while a TV uses the ISP. Ноутбук выходит через Хельсинки, телевизор — через провайдера.](images/en/lan-routing.png)
 
-| I want to… | Open this guide |
+## One network, two routes · Два маршрута в одной сети
+
+The laptop uses the VPN for every external site. The TV uses it only for sites on the block lists. [See how the two policies work together →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English#example)
+
+Ноутбук отправляет через VPN весь внешний трафик. Телевизор использует VPN только для сайтов из списков блокировок. [Посмотреть настройки обоих устройств →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Русский#example)
+
+## Guides by task · Инструкции по задачам
+
+| English | Русский |
 |---|---|
-| Set up a new router | [Enable RouterOS features](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#package) → [Choose an image](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose) → [Install](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) |
-| Internal storage is full | [Check the external storage requirements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#storage) |
-| Keep my settings when updating | [Check the update procedure](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade) |
-| Use a VPN on only one device | [Find the device](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Clients-and-DNS) → [Assign a personal scenario](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Personal-scenarios) |
-| Decide which sites use the VPN | [Compare the four built-in scenarios](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Built-in-scenarios) |
-| Find out why a site uses the wrong server | [Trace a route and inspect a live connection](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics) |
-| Restore internet access | [Disable interception without removing data](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal#disable) |
+| [Check router compatibility](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#preflight) | [Проверить совместимость роутера](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#preflight) |
+| [Estimate RAM for your devices](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram-chart) | [Рассчитать ОЗУ по числу устройств](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#ram-chart) |
+| [Add a subscription or import a file](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Subscriptions-and-connections) | [Добавить подписку или загрузить файл](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Подписки-и-соединения) |
+| [Set a route and DNS for one device](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Clients-and-DNS) | [Назначить устройству маршрут и DNS](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Клиенты-и-DNS) |
+| [Exclude a site from the VPN](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Rules-and-logs#example) | [Добавить исключение для сайта](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Проверка-маршрута#example) |
+| [See which server a connection used](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Route-diagnostics#monitor) | [Узнать, через какой сервер открылся сайт](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Диагностика-маршрутов#monitor) |
+| [Switch the panel language](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Change-language) | [Сменить язык панели](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Смена-языка) |
+| [Back up or restore settings](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Backup-and-restore) | [Сохранить или восстановить настройки](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Резервная-копия) |
+| [Restore internet access](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Recovery-and-removal#disable) | [Вернуть доступ в интернет](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Отключение-и-удаление#disable) |
 
-**Already running UvpnC?** Check the update section of the latest release. Keep the routing and removal scripts that came with your installed image.
-
-[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English) · [Switch panel language](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Change-language) · [Latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) · [Troubleshooting](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting)
+[Latest installer · Установщик](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)　·　[Update](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade) · [Обновление](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Обновление)　·　[GitHub](https://github.com/golddragon1986-cyber/universal-vpn-core)

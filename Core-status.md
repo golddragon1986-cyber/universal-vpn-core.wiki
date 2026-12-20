@@ -2,7 +2,7 @@
 
 # Read memory usage and set limits
 
-Open **System → Core status**. To size a memory limit, check **Container RAM (cgroup)** and its peak. The Overview graph shows a different measurement, the memory attributed to running processes.
+Open **System → Core status**. To size a memory limit, check **Container RAM (cgroup)** and its peak. On **Overview**, the **Router load** chart shows container RAM including file cache.
 
 ![Core status with connection counts, traffic totals and memory usage](images/en/core.png)
 
@@ -10,7 +10,7 @@ Open **System → Core status**. To size a memory limit, check **Container RAM (
 
 | Reading | Meaning |
 |---|---|
-| Process RAM (PSS) | Memory attributed to the processes, sharing the cost of common pages proportionally. Overview plots this value. |
+| Process RAM (PSS) | Memory attributed to the processes, sharing the cost of common pages proportionally. |
 | Container RAM (cgroup) | The amount charged to the container, including file cache. Use this to evaluate limits. |
 | Peak container RAM | Highest recorded usage. Sampled peaks can miss brief spikes. |
 | Out-of-memory kills | Processes terminated for lack of RAM. A rising count warrants checking limits and host headroom. |
