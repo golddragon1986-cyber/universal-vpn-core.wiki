@@ -109,7 +109,7 @@ Before starting the automatic loader or importing script 01, set these one-time 
 :global uvpnVethGateway "10.77.88.9"
 ```
 
-Then run **one** [automatic installation command](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest) or [manual import](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#import). The default pair is `172.31.41.2/24` and `172.31.41.1`. Terminal input without a mask uses `/24`. Omit the gateway for automatic selection.
+Then run the [automatic installation command](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#command) or [manual import](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#import). The default pair is `172.31.41.2/24` and `172.31.41.1`. Terminal input without a mask uses `/24`. Omit the gateway for automatic selection.
 
 On conflict, an empty reply to the **container address** prompt cancels installation. An empty **gateway** reply requests automatic selection. For unattended use, `:global uvpnVethNoPrompt true` aborts on conflict. It does not search for an unused subnet.
 
@@ -117,7 +117,7 @@ On conflict, an empty reply to the **container address** prompt cancels installa
 VETH 10.77.88.10/29 | RouterOS 10.77.88.9 | network 10.77.88.8/29
 ```
 
-For manual UPX only, [release the RAM disk](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#ram) after image verification. Then [start and activate](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#start). The automatic loader handles these steps itself.
+For manual installation, wait for `Image verified.` and [start the container](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#start). Both variants release the RAM disk automatically.
 
 <a name="recovery"></a>
 

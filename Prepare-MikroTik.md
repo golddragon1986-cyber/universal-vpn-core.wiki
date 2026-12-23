@@ -59,12 +59,12 @@ Use the first three lines of the [short check](https://github.com/golddragon1986
 
 For RAM, check both the [fresh installation measurements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram) and the [estimate by scenario and number of active devices](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram-load). Compare each with `free-memory`.
 
-Allow **50 MiB with UPX** or **100 MiB with a standard image** for the running system on either architecture, including 15 MiB for subscriptions and logs. Set aside extra disk space for [Xray and sing-box](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#extra-clients). Before installation, check the [separate installer thresholds](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose).
+On either architecture, the installer requires **100 MiB for Full** or **50 MiB for UPX** on disk. Allow 96 MiB free RAM before downloading Full or ARMv7 UPX and 192 MiB for ARM64 UPX. [Requirements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose) · [Additional clients](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#extra-clients).
 
 > **Using external storage?** Use a writable ext4 drive with stable power. A reconnect can change the mount point. Verify the volume ID (`fs-uuid`) and original path before starting the container. [Storage checks](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#storage).
 
-[Continue to installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#command) · [Install from the latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)
+[Use the installation menu](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#command) · [Manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation)
 
 ---
 
-[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Install from GitHub →](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)
+[All guides](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/English)　·　[Install from GitHub →](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#command)

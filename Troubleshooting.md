@@ -27,8 +27,10 @@ Save the first error. Read the message following `Setup failed` before retrying.
 | Message fragment | Action |
 |---|---|
 | `Enable container and fetch` | [Check the package and device mode](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). Verify permissions after physical confirmation. |
-| `Multiple suitable ext4 disks` | [Choose a disk manually](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation). |
-| `UPX needs 96 MiB` or `UPX needs 192 MiB` | Check free RAM before download. ARMv7 requires 96 MiB, ARM64 requires 192 MiB. |
+| `No suitable target` | Check [requirements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose), free space and write access to ext4. If several drives qualify, select one by number. |
+| `Selected disk changed` | Check the mount point and drive connection. Setup never switches to another drive automatically. |
+| `needs 96 MiB` or `needs 192 MiB` | Check `free-memory`. Full and ARMv7 UPX need 96 MiB before download, ARM64 UPX needs 192 MiB. |
+| `Setup script SHA-512 mismatch` | Stop and check the [installation command](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#command). The new menu requires the updated script 01. |
 | `already exists` or `Extraction still in progress` | Inspect Files, Disks and Containers. Leave the RAM disk intact while extraction runs or its owner is unclear. |
 | `VETH setup cancelled` | The address prompt was left blank. [Choose a free subnet](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install). |
 | `VETH change in progress` | Wait for completion or cancel a manual request that has not started yet. |

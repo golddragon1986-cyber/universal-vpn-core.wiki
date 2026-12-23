@@ -4,31 +4,33 @@
 
 [Downloads](#download)　·　[Upload](#files)　·　[Import](#import)　·　[Start](#start)
 
-Before uploading any files, [enable the Container package and device permissions](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#package), then [select the image](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose). Use this method to choose the exact disk or verify the files yourself. For a running installation, see [Update](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
+Before uploading any files, [enable the Container package and device permissions](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#package), then [select the image](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose). You can also select your drive in the [interactive installer](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#command). For a running installation, see [Update](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade).
 
 <a name="download"></a>
 
 ## 1. Verify the files
 
-Open the **[latest release](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)** and download [SHA256SUMS](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/SHA256SUMS), the four scripts and **one** TAR. For a consistent set, take all the files from the same **Assets** list.
+Download the [new script 01](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/0ea5a7a8db9137c10063ccb03d50b1a79d93d3f1/scripts/01-install.rsc) as `01-install.rsc`. Get scripts 02–04, [SHA256SUMS](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/SHA256SUMS) and **one TAR** from [release 0.83b](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/tag/v0.83b). The original release copy of script 01 expects the old file layout.
 
 | File | Purpose |
 |---|---|
-| [01-install.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/01-install.rsc) | Set up the network and verify the image |
-| [02-enable-routing.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/02-enable-routing.rsc) | Check readiness and enable client routing |
-| [03-disable-routing.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/03-disable-routing.rsc) | Turn off redirection while retaining data |
-| [04-uninstall.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/04-uninstall.rsc) | Remove the installation and data with explicit confirmation |
+| [01-install.rsc](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/0ea5a7a8db9137c10063ccb03d50b1a79d93d3f1/scripts/01-install.rsc) | Set up networking, install from RAM and remove the temporary disk |
+| [02-enable-routing.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/02-enable-routing.rsc) | Check readiness and enable client routing |
+| [03-disable-routing.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/03-disable-routing.rsc) | Turn off redirection while retaining data |
+| [04-uninstall.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/04-uninstall.rsc) | Remove the installation and data with explicit confirmation |
 
 | Architecture | Standard | UPX |
 |---|---|---|
-| ARMv7 | [armv7.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/universal-vpn-core-armv7.tar) | [armv7-upx.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/universal-vpn-core-armv7-upx.tar) |
-| ARM64 | [arm64.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/universal-vpn-core-arm64.tar) | [arm64-upx.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/universal-vpn-core-arm64-upx.tar) |
+| ARMv7 | [armv7.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/universal-vpn-core-armv7.tar) | [armv7-upx.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/universal-vpn-core-armv7-upx.tar) |
+| ARM64 | [arm64.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/universal-vpn-core-arm64.tar) | [arm64-upx.tar](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/universal-vpn-core-arm64-upx.tar) |
 
-Run this in PowerShell in the download directory and compare each 64-character hash with the matching filename in SHA256SUMS. Stop on any mismatch.
+Open PowerShell in your download directory and run the following command.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -Path *.tar,*.rsc | Format-List Path,Hash
 ```
+
+Compare the SHA-256 of script 01 with `8e821f3290f675fd3d7a0f03a5ef34da8feeb37cd67788ab1a6fc7a06847eaf1`. For scripts 02–04 and the TAR use the corresponding entries in `SHA256SUMS`. Stop on any mismatch.
 
 ## 2. Prepare persistent storage
 
@@ -40,17 +42,21 @@ In **WinBox → Files**, create an empty `universal-vpn` folder at the root of y
 
 ## 3. Upload the TAR
 
-For the installed system, [plan for 50 MiB with UPX or 100 MiB with a standard image](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose). Both estimates include 15 MiB for subscription data and logs. Set aside extra disk space for [Xray and sing-box](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#extra-clients). The free-space checks below apply during installation. Also [check RAM at startup and under load](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram).
+Check the [requirements for your image](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose) before uploading. Full needs 100 MiB free disk space and UPX needs 50 MiB. Both use a temporary disk named `uvpn083ram`. If this name is taken, stop and check its owner.
 
-![Standard and UPX file locations for ARM64](images/en/files.png)
+```routeros
+/disk add type=tmpfs slot=uvpn083ram tmpfs-max-size=48M smb-sharing=no media-sharing=no
+```
 
-**Standard.** Put the original TAR beside the scripts. Do not unpack or rename it. Leave 160 MiB free after copying for ARMv7 or 192 MiB for ARM64.
+Wait for `uvpn083ram` to appear in **Files**. Upload one matching TAR to its root, without renaming or extracting it. Leave all four scripts in the `universal-vpn` directory on persistent storage. Do not put anything else on the temporary disk.
 
-**UPX.** Leave only the scripts in the persistent directory. There must be a single directory containing `01-install.rsc`. Check the [pre-download thresholds](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). Leave 47 MiB free on disk for ARMv7 or 80 MiB for ARM64 after uploading the scripts.
+| Architecture | Image | Free disk after copying scripts | Free RAM after loading TAR |
+|---|---|---:|---:|
+| ARMv7 and ARM64 | Full | 99 MiB | 64 MiB |
+| ARMv7 | UPX | 49 MiB | 64 MiB |
+| ARM64 | UPX | 49 MiB | 128 MiB |
 
-For UPX, [download the installation instructions](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest/download/README.md) with the other files. Under **Manual installation** use the exact `/disk add` command supplied there. If that disk name already exists, identify its owner before continuing.
-
-Wait for the temporary disk to appear in **Files**. Upload only the selected `-upx.tar` to its root. Leave at least 64 MiB free RAM on ARMv7 or 128 MiB on ARM64. The temporary disk disappears on reboot.
+UPX on internal storage requires at least 16 MiB free immediately after extraction on both architectures.
 
 <a name="import"></a>
 
@@ -66,7 +72,7 @@ Wait for **Image verified.** The container is stopped with automatic startup ena
 
 <a name="ram"></a>
 
-**UPX only.** After `Image verified.` confirm extraction has finished and the temporary disk contains only your TAR. Use the `/disk remove` line in the manual installation instructions from the same package. Leave other disks untouched.
+After checking the image, the script removes `uvpn083ram` together with the TAR. If the disk remains, check the terminal and extraction state. Unexpected files prevent cleanup.
 
 <a name="start"></a>
 

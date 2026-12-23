@@ -110,43 +110,46 @@ Check the last line. If both permissions read `yes`, continue to [step 4](#netwo
 
 ## 5. Choose the image by architecture and available resources
 
-### Disk space after installation
+### Disk space for UvpnC
 
-**Plan for 50 MiB with UPX or 100 MiB with a standard image** on both ARM64 and ARMv7. These estimates include **15 MiB for subscription data and logs**. Set aside extra space for [Xray or sing-box](#extra-clients), large rule sets and growing logs.
+The new installer lists a drive with **100 MiB free for Full** or **50 MiB free for UPX**. Both figures include 15 MiB for subscription data and logs on either architecture. Allow additional space for [Xray or sing-box](#extra-clients), large rule sets and growing logs.
 
-Approximate installed sizes before adding user data
-
-| Architecture | UPX | Standard |
-|---|---:|---:|
-| ARM64 | **32.30 MiB** | 77.86 MiB |
-| ARMv7 | **27.17 MiB** | 72.71 MiB |
+| Architecture | Image | Clean install | Including 15 MiB | Installer minimum |
+|---|---|---:|---:|---:|
+| ARMv7 | Full | 72.71 MiB | 87.71 MiB | **100 MiB** |
+| ARMv7 | UPX | 27.17 MiB | 42.17 MiB | **50 MiB** |
+| ARM64 | Full | 77.86 MiB | 92.86 MiB | **100 MiB** |
+| ARM64 | UPX | 32.30 MiB | 47.30 MiB | **50 MiB** |
 
 The chart assumes an empty drive. For internal storage, subtract the **Used** value from `free-hdd-space` in the [pre-installation check](#preflight). This accounts for space already taken by RouterOS and other files.
 
 ![With 15 MiB for data, UPX leaves 16.70 MiB on ARM64 or 21.83 MiB on ARMv7 on an empty 64 MiB drive. A standard image falls short by 28.86 or 23.71 MiB. On 128 MiB, UPX leaves 80.70 or 85.83 MiB and a standard image leaves 35.14 or 40.29 MiB.](images/en/install-choice.png)
 
-- **64 MiB.** Only UPX fits. On ARMv7 the installer needs at least 48 MiB of free space and 96 MiB of free RAM. On ARM64 the installer needs a larger drive.
-- **128 MiB.** Both builds fit on an empty drive. Only UPX can be installed automatically on a drive of this size. Check the free space and RAM requirements below.
+- **64 MiB.** UPX needs 50 MiB free on either architecture. The ARM64 example uses 32.30 + 15 = 47.30 MiB, leaving 2.70 MiB beyond the estimate when 50 MiB is free.
+- **128 MiB.** With 100 MiB or more free, both images are eligible if RAM allows. With 50–99 MiB free only UPX fits on that drive.
 
-### Free space required by the installer
+### Requirements for the interactive 0.83b installer
 
-After a reboot, [repeat the quick check](#preflight). Compare `free-hdd-space` and `free-memory` with these **pre-download minimums**. For external storage check the drive’s own free space.
+[Check](#preflight) `free-hdd-space` and `free-memory`. For an [external drive](#storage), use its `free` value in `/disk/print detail`. The router needs free RAM regardless of the drive you select.
 
-| `architecture-name` | Matching image | Standard | UPX |
-|---|---|---|---|
-| `arm` | ARMv7, 32-bit | 256 MiB disk | 48 MiB disk and 96 MiB RAM |
-| `arm64` | ARM64, 64-bit | 320 MiB disk | 81 MiB disk and 192 MiB RAM |
+| Architecture | Image | Free disk | Free RAM | Measured RAM peak on 0.81b |
+|---|---|---:|---:|---:|
+| ARMv7 | Full | **100 MiB** | 96 MiB | 38.7 MiB |
+| ARMv7 | UPX | **50 MiB** | 96 MiB | 81.8 MiB |
+| ARM64 | Full | **100 MiB** | 96 MiB | 48.9 MiB |
+| ARM64 | UPX | **50 MiB** | 192 MiB | 97.1 MiB |
 
-> **On ARM64, 50 MiB free before installation is below the automatic UPX threshold.** The loader checks for **81 MiB** before download, allowing 1 MiB for scripts. **80 MiB** must remain after copying them. If internal space falls short, the loader looks for a [suitable external drive](#storage).
+The installer checks free space **before downloading**. Disk requirements include 15 MiB for subscription data and logs. Peak RAM is the increase measured during a clean **0.81b** installation and first start. Those tests staged the full TAR on disk and UPX in RAM. The 96 MiB full-image threshold allows 32 MiB for the archive and 64 MiB for extraction.
 
-The [sample check](#preflight) shows ARMv7 with 50 MiB free on the internal drive and 156 of 256 MiB RAM free. UPX passes both installer checks. Next, [estimate RAM under load](#ram-load).
+**ARM64 UPX needs 50 MiB free disk and 192 MiB free RAM.** For UPX on internal storage at least 16 MiB must remain free immediately after extraction. These checks apply to the [new command](#command). The original `v0.83b` tag retains its old thresholds.
 
-- **Standard** is preferable when RAM is limited. The loader checks external ext4 storage first and internal storage second.
-- **UPX** saves disk space. The loader checks internal storage first and stages the TAR in RAM. If less than 16 MiB remains internally after extraction, the container stays stopped.
+The installer downloads only the selected TAR to the temporary `uvpn083ram` RAM disk. After extraction and image verification the installer removes that disk and the archive. The container, settings and scripts remain on the selected drive.
+
+If RAM is limited, consider Full on an external drive. For multiple devices, also [estimate RAM under load](#ram-load).
 
 <a name="ram"></a>
 
-### RAM for a fresh installation
+### Measured RAM during a clean 0.81b installation
 
 | Stage, MiB | ARM64 standard | ARM64 UPX | ARMv7 standard | ARMv7 UPX |
 |---|---:|---:|---:|---:|
@@ -246,7 +249,7 @@ On a **64 MiB** drive, neither client has enough room to install through the pan
 > **External storage can interrupt service.** A USB disconnect or loss of power can make the container files unavailable. Reconnecting can change the RouterOS slot or mount point. Replacing or reformatting the volume can also change the filesystem ID (`fs-uuid`). If the path or volume no longer matches, the container may fail to start and clients can lose VPN and DNS.
 
 1. In **Disks** or `/disk/print detail` confirm `fs=ext4`, `mount-read-only=no` and sufficient free space. Record `mount-point` and `fs-uuid`. Check the same directory in **Files**, for example `usb1-part1`.
-2. Use a reliable power supply and connection. Keep the drive attached while the container is running. To choose between several suitable disks, follow [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#files).
+2. Select the mount point by number at **Disk number**. Keep the drive connected and powered during operation.
 3. After reconnecting, compare the filesystem ID and mount point with the values you recorded. Check for `rootfs` and `data` under the original `universal-vpn` directory. If anything differs, [check the drive and path](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting#disk) before restarting.
 
 MikroTik recommends fast external storage for containers. See [container storage guidance](https://manual.mikrotik.com/docs/containers/) and [stable mount points](https://manual.mikrotik.com/docs/hardware/disks/).
@@ -255,18 +258,23 @@ MikroTik recommends fast external storage for containers. See [container storage
 
 ## 7. Run the fresh installer
 
-**[Open the latest release and choose a command →](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/latest)**
+For a new installation, paste the complete line including braces into **WinBox → New Terminal**. Check that `uvpn-menu-083.rsc` is free in Files. The installer creates the `universal-vpn` directory on the selected drive.
 
-1. Find **Чистая установка** (Fresh installation) in the release notes. Check the requirements against your selected image. The target directory `universal-vpn` must not already exist. The loader creates it.
-2. Copy **one complete line**, including the braces, from **Обычный образ** (Standard) or **UPX**. The automatic loader detects the architecture. If you have already downloaded the files to your computer, use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation).
-3. Paste the command into **WinBox → New Terminal** and press Enter. If VETH conflicts with another network, supply a free subnet. An empty response to the container address prompt cancels installation.
-4. Wait for extraction, startup and the DNS test. Leave power and storage connected. The automatic loader runs scripts 01 and 02 for you.
+```routeros
+{ /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/d9e5aa27c591a3fc23e9b1c65e39cb86925a761f/scripts/install-latest.rsc" dst-path="uvpn-menu-083.rsc" check-certificate=yes; /import file-name="uvpn-menu-083.rsc" }
+```
+
+1. The [loader](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/d9e5aa27c591a3fc23e9b1c65e39cb86925a761f/scripts/install-latest.rsc) detects the architecture. At **Image**, enter `1` for Full or `2` for UPX. At **Disk number**, choose a drive by number. `Internal` appears first if it fits, followed by eligible writable ext4 drives using their RouterOS mount names, such as `usb1-part1`. Enter `0` or press Enter at either menu to cancel.
+2. If the VETH subnet is in use, enter another address and prefix. A blank reply to the address prompt cancels setup. [VETH instructions](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install).
+3. Wait for extraction, startup and the DNS check. Keep the drive connected and power on. The loader runs steps 01 and 02. If you already have the files, follow [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation).
+
+**Skip the menus.** In the same terminal before the command, set `:global uvpn083Package "plain"` or `:global uvpn083Package "upx"` and `:global uvpn083Disk "internal"` or `:global uvpn083Disk "usb1-part1"`. Use the actual `mount-point`. Each setting applies once. Omit a setting to see its menu.
 
 After the readiness checks, the installer enables client DNS redirection and the FakeIP route. Save the installation path and the `Panel from LAN` line. On failure, record the first error and [check the cause](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Troubleshooting#install).
 
 ### Wait for the installer report
 
-The loader checks file sizes and the SHA-256 values in GitHub metadata. Script 01 checks the extracted image ID. To verify the actual files on a computer, use [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation).
+The loader checks sizes and SHA-256 values in GitHub metadata for the TAR and scripts 02–04. It verifies the size and SHA-512 of the new [script 01](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/0ea5a7a8db9137c10063ccb03d50b1a79d93d3f1/scripts/01-install.rsc) before import. Script 01 checks `image-id` after extraction. [Verify files on a computer](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#download).
 
 | Message | Meaning |
 |---|---|
