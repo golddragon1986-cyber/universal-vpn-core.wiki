@@ -261,10 +261,10 @@ MikroTik recommends fast external storage for containers. See [container storage
 For a new installation, paste the complete line including braces into **WinBox → New Terminal**. Check that `uvpn-menu-083.rsc` is free in Files. The installer creates the `universal-vpn` directory on the selected drive.
 
 ```routeros
-{ /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/4f32fa520d46363e3b3da16f96663e7a1f5f9925/scripts/install-latest.rsc" dst-path="uvpn-menu-083.rsc" check-certificate=yes; /import file-name="uvpn-menu-083.rsc" }
+{ /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/067ee1f35ac37a7292358073fdfa602cb4e5656f/scripts/install-latest.rsc" dst-path="uvpn-menu-083.rsc" check-certificate=yes; /import file-name="uvpn-menu-083.rsc" }
 ```
 
-1. The [loader](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/4f32fa520d46363e3b3da16f96663e7a1f5f9925/scripts/install-latest.rsc) detects the architecture. At **Image**, enter `1` for Full or `2` for UPX. At **Disk number**, choose a drive by number. `Internal` appears first if it fits, followed by eligible writable ext4 drives using their RouterOS mount names, such as `usb1-part1`. Enter `0` or press Enter at either menu to cancel.
+1. The [loader](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/067ee1f35ac37a7292358073fdfa602cb4e5656f/scripts/install-latest.rsc) detects the architecture. At **Image**, press **Enter** to select the first image that fits. The default is `1` (Full) if enough RAM and storage are available, or `2` (UPX) if only UPX fits. At **Disk number**, press **Enter** for the first eligible drive. `Internal` comes first when it fits, followed by writable ext4 drives such as `usb1-part1`. Enter a different number to override the default. **Enter `0` to cancel.**
 2. If the VETH subnet is in use, enter another address and prefix. A blank reply to the address prompt cancels setup. [VETH instructions](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install).
 3. Wait for extraction, startup and the DNS check. Keep the drive connected and power on. The loader runs steps 01 and 02. If you already have the files, follow [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation).
 
