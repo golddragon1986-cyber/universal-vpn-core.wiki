@@ -76,9 +76,11 @@ After script 03, run script 02 on the running container.
 > **This permanently deletes the container and its working data, including subscriptions and settings.** The line below already contains confirmation. There is no second prompt. Save both backups on your computer first.
 
 1. [Disable interception](#disable). Locate the installation directory and read `universal-vpn.install-marker`. Match it to the **Image** entry on Overview.
-2. Open **that image’s release** from the panel or the [release history](https://github.com/golddragon1986-cyber/universal-vpn-core/releases). Use its own `04-uninstall.rsc` and the one-time confirmation from the matching removal instructions. Replace only the example directory with your actual path.
+2. Use `04-uninstall.rsc` from the installation directory. Obtain the one-time confirmation from the instructions for your [installed image](https://github.com/golddragon1986-cyber/universal-vpn-core/releases). Replace only the example directory with your actual path.
 3. Stop if the marker, scripts or directory do not match. Do not copy the removal command from a newer release.
 4. After the success message, check the router and client DNS. The script removes managed objects, data and leases pinned by this installation. The installation folder and release files may remain. Inspect them before reusing the path.
+
+If the disabled service had an address list, keep `www-ssl-before.json` in the installation directory. Script 04 checks the file before stopping the container, disables `www-ssl` and restores the list. If the file is missing or its checksum fails, restore it from a backup of this router.
 
 <a name="migration"></a>
 

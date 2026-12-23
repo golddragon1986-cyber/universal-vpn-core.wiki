@@ -10,14 +10,14 @@ Before uploading any files, [enable the Container package and device permissions
 
 ## 1. Verify the files
 
-Download the [new script 01](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/f90aa58aad120fbb46fa50085d7dd2fd68b78cf1/scripts/01-install.rsc) as `01-install.rsc`. Get scripts 02–04, [SHA256SUMS](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/SHA256SUMS) and **one TAR** from [release 0.83b](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/tag/v0.83b). The original release copy of script 01 expects the old file layout.
+Download the matching [01-install.rsc](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/289823970507646efc2f4381f0cff321fd561779/scripts/01-install.rsc) and [04-uninstall.rsc](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/289823970507646efc2f4381f0cff321fd561779/scripts/04-uninstall.rsc). Get scripts 02–03, [SHA256SUMS](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/SHA256SUMS) and **one TAR** from [release 0.83b](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/tag/v0.83b). Use both new scripts to preserve and restore `available-from`.
 
 | File | Purpose |
 |---|---|
-| [01-install.rsc](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/f90aa58aad120fbb46fa50085d7dd2fd68b78cf1/scripts/01-install.rsc) | Set up networking, install from RAM and remove the temporary disk |
+| [01-install.rsc](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/289823970507646efc2f4381f0cff321fd561779/scripts/01-install.rsc) | Set up networking, install from RAM and remove the temporary disk |
 | [02-enable-routing.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/02-enable-routing.rsc) | Check readiness and enable client routing |
 | [03-disable-routing.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/03-disable-routing.rsc) | Turn off redirection while retaining data |
-| [04-uninstall.rsc](https://github.com/golddragon1986-cyber/universal-vpn-core/releases/download/v0.83b/04-uninstall.rsc) | Remove the installation and data with explicit confirmation |
+| [04-uninstall.rsc](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/289823970507646efc2f4381f0cff321fd561779/scripts/04-uninstall.rsc) | Remove the installation and restore the www-ssl address list |
 
 | Architecture | Standard | UPX |
 |---|---|---|
@@ -30,7 +30,14 @@ Open PowerShell in your download directory and run the following command.
 Get-FileHash -Algorithm SHA256 -Path *.tar,*.rsc | Format-List Path,Hash
 ```
 
-Compare the SHA-256 of script 01 with `f512efe3794044503227a808fdc9c75cd944a0737928ee841960c41c52455243`. For scripts 02–04 and the TAR use the corresponding entries in `SHA256SUMS`. Stop on any mismatch.
+Use `SHA256SUMS` for scripts 02–03 and the TAR. For scripts 01 and 04 use the table below. Stop on any mismatch.
+
+| File | SHA-256 |
+|---|---|
+| `01-install.rsc` | `cb6204231ba1c19f4577649c3e010f14ed30c33e7172f64e7ec4ec4ce9665548` |
+| `04-uninstall.rsc` | `b97c2aac0f4182657ed931d607f5f6492c4fbdc9bfd90df41adfbef72ebfa3db` |
+
+If the disabled service had an address list, keep `www-ssl-before.json` in the installation directory. Script 04 checks the file before stopping the container, disables `www-ssl` and restores the list. If the file is missing or its checksum fails, restore it from a backup of this router.
 
 ## 2. Prepare persistent storage
 

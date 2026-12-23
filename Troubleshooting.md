@@ -38,6 +38,7 @@ Save the first error. Read the message following `Setup failed` before retrying.
 | `Target already exists` or `Clean installation only` | Identify the existing image. Back up before using its own removal script. For a running system see [Upgrade](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Upgrade). |
 | `Could not read` or `Download failed` | Check router time, DNS and HTTPS access to GitHub. Consider manual installation. |
 | `No independent upstream DNS` | Set a working external IPv4 resolver outside the router and container. |
+| `www-ssl already has address restrictions` | Use the [current command](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#command). Leave the address list intact. |
 | `www-ssl is already configured` or a port conflict | Review [service requirements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik). Preserve your existing management access. |
 | `Wrong image` or `Image verification did not complete` | **Do not start the container.** Check architecture, matching scripts and the TAR checksum. |
 

@@ -104,7 +104,7 @@ Check the last line. If both permissions read `yes`, continue to [step 4](#netwo
 - **LAN and WAN.** The `LAN` list needs the trusted interface holding the router's LAN IP. If that address is on a bridge, include the bridge itself. The internet-facing interface belongs in `WAN`.
 - **Clock and DNS.** Check the time, HTTPS access to GitHub and an external IPv4 resolver in `servers` or `dynamic-servers`. The router's DNS must work independently of the new container.
 - **Subnets.** Reserve `198.18.0.0/16` for FakeIP. If `172.31.41.0/24` overlaps another network, [set the VETH addresses](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install) in the same terminal before running the installer.
-- **Management.** TCP ports 19091 and 8443 must be free. The script expects `www-ssl` disabled with default settings. If it is in use, [resolve the conflict](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik#access) while keeping your existing management access. Do not expose the panel to the internet.
+- **Management.** TCP ports 19091 and 8443 must be free. Keep `www-ssl` disabled on port 443 with certificate `none`. An existing `available-from` list is supported. Setup saves the list and restricts HTTPS REST on port 8443 to the container IP. Use the installed copy of `04-uninstall.rsc` to restore the original list when removing UvpnC. If it is in use, [resolve the conflict](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Prepare-MikroTik#access) while keeping your existing management access. Do not expose the panel to the internet.
 
 <a name="choose"></a>
 
@@ -261,10 +261,10 @@ MikroTik recommends fast external storage for containers. See [container storage
 For a new installation, paste the complete line including braces into **WinBox → New Terminal**. Check that `uvpn-menu-083.rsc` is free in Files. The installer creates the `universal-vpn` directory on the selected drive.
 
 ```routeros
-{ /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/394cf6fc7750bd6915dd0f5994a65a48db6f9ff9/scripts/install-latest.rsc" dst-path="uvpn-menu-083.rsc" check-certificate=yes; /import file-name="uvpn-menu-083.rsc" }
+{ /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/4f32fa520d46363e3b3da16f96663e7a1f5f9925/scripts/install-latest.rsc" dst-path="uvpn-menu-083.rsc" check-certificate=yes; /import file-name="uvpn-menu-083.rsc" }
 ```
 
-1. The [loader](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/394cf6fc7750bd6915dd0f5994a65a48db6f9ff9/scripts/install-latest.rsc) detects the architecture. At **Image**, enter `1` for Full or `2` for UPX. At **Disk number**, choose a drive by number. `Internal` appears first if it fits, followed by eligible writable ext4 drives using their RouterOS mount names, such as `usb1-part1`. Enter `0` or press Enter at either menu to cancel.
+1. The [loader](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/4f32fa520d46363e3b3da16f96663e7a1f5f9925/scripts/install-latest.rsc) detects the architecture. At **Image**, enter `1` for Full or `2` for UPX. At **Disk number**, choose a drive by number. `Internal` appears first if it fits, followed by eligible writable ext4 drives using their RouterOS mount names, such as `usb1-part1`. Enter `0` or press Enter at either menu to cancel.
 2. If the VETH subnet is in use, enter another address and prefix. A blank reply to the address prompt cancels setup. [VETH instructions](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install).
 3. Wait for extraction, startup and the DNS check. Keep the drive connected and power on. The loader runs steps 01 and 02. If you already have the files, follow [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation).
 
@@ -274,7 +274,7 @@ After the readiness checks, the installer enables client DNS redirection and the
 
 ### Wait for the installer report
 
-The loader checks sizes and SHA-256 values in GitHub metadata for the TAR and scripts 02–04. It verifies the size and SHA-512 of the new [script 01](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/f90aa58aad120fbb46fa50085d7dd2fd68b78cf1/scripts/01-install.rsc) before import. Script 01 checks `image-id` after extraction. [Verify files on a computer](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#download).
+The loader checks sizes and SHA-256 values in GitHub metadata for the TAR and scripts 02–03. It verifies size and SHA-512 for the matching [script 01](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/289823970507646efc2f4381f0cff321fd561779/scripts/01-install.rsc) and [script 04](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/289823970507646efc2f4381f0cff321fd561779/scripts/04-uninstall.rsc) before import. Script 01 checks `image-id` after extraction. [Verify files on a computer](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#download).
 
 | Message | Meaning |
 |---|---|

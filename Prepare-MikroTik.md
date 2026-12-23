@@ -49,7 +49,7 @@ Run this read-only block in **WinBox → New Terminal**. It returns five lines. 
 - **LAN and WAN.** The LAN list must contain the trusted interface with the router's IPv4 address, often the bridge. Put the internet-facing interface in WAN. Keep guests out of the management network.
 - **DNS and time.** Use a working external IPv4 resolver independent of the router and container. Check the clock and HTTPS access to GitHub.
 - **Networks.** Reserve `198.18.0.0/16` for FakeIP. If `172.31.41.0/24` overlaps another network, [choose a different VETH subnet](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install).
-- **Management.** TCP 19091 and 8443 must be free. The installer expects `www-ssl` disabled on its default port 443, with no certificate or address restrictions. Keep existing administrative access intact if there is a conflict. The installer configures HTTPS REST on 8443 for the container IP only.
+- **Management.** TCP 19091 and 8443 must be free. Keep `www-ssl` disabled on port 443 with certificate `none`. An existing `available-from` list is supported. Setup saves the list and restricts HTTPS REST on port 8443 to the container IP. Use the installed copy of `04-uninstall.rsc` to restore the original list when removing UvpnC. Keep existing administrative access intact if there is a conflict.
 
 The panel uses HTTP on the LAN. Do not expose port 19091 to the internet. The RouterOS scheduler is optional.
 
