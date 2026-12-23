@@ -59,7 +59,7 @@ Use the first three lines of the [short check](https://github.com/golddragon1986
 
 For RAM, check both the [fresh installation measurements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram) and the [estimate by scenario and number of active devices](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#ram-load). Compare each with `free-memory`.
 
-On either architecture, the installer requires **100 MiB for Full** or **50 MiB for UPX** on disk. Allow 96 MiB free RAM before downloading Full or ARMv7 UPX and 192 MiB for ARM64 UPX. [Requirements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose) · [Additional clients](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#extra-clients).
+On either architecture, the installer requires **100 MiB for Full** or **50 MiB for UPX** on disk. Before downloading Full, allow 48 MiB of free RAM on ARMv7 or 60 MiB on ARM64. For UPX, allow 100 MiB or 120 MiB respectively. [Requirements](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#choose) · [Additional clients](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#extra-clients).
 
 > **Using external storage?** Use a writable ext4 drive with stable power. A reconnect can change the mount point. Verify the volume ID (`fs-uuid`) and original path before starting the container. [Storage checks](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Installation#storage).
 

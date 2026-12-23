@@ -134,14 +134,14 @@ The chart assumes an empty drive. For internal storage, subtract the **Used** va
 
 | Architecture | Image | Free disk | Free RAM | Measured RAM peak on 0.81b |
 |---|---|---:|---:|---:|
-| ARMv7 | Full | **100 MiB** | 96 MiB | 38.7 MiB |
-| ARMv7 | UPX | **50 MiB** | 96 MiB | 81.8 MiB |
-| ARM64 | Full | **100 MiB** | 96 MiB | 48.9 MiB |
-| ARM64 | UPX | **50 MiB** | 192 MiB | 97.1 MiB |
+| ARMv7 | Full | **100 MiB** | **48 MiB** | 38.7 MiB |
+| ARMv7 | UPX | **50 MiB** | **100 MiB** | 81.8 MiB |
+| ARM64 | Full | **100 MiB** | **60 MiB** | 48.9 MiB |
+| ARM64 | UPX | **50 MiB** | **120 MiB** | 97.1 MiB |
 
-The installer checks free space **before downloading**. Disk requirements include 15 MiB for subscription data and logs. Peak RAM is the increase measured during a clean **0.81b** installation and first start. Those tests staged the full TAR on disk and UPX in RAM. The 96 MiB full-image threshold allows 32 MiB for the archive and 64 MiB for extraction.
+The minimum free RAM **before download** is the measured peak plus 20%, rounded up to the next multiple of 4 MiB. Calculations use unrounded measurements. The 0.81b tests staged Full on disk and UPX in RAM. The peak for Full may differ with RAM staging. The disk budget includes 15 MiB for subscription data and logs.
 
-**ARM64 UPX needs 50 MiB free disk and 192 MiB free RAM.** For UPX on internal storage at least 16 MiB must remain free immediately after extraction. These checks apply to the [new command](#command). The original `v0.83b` tag retains its old thresholds.
+**ARM64 UPX needs 50 MiB free disk and 120 MiB free RAM.** A 97.1 MiB peak plus 20% is about 116.5 MiB. Rounding up to a multiple of four gives 120 MiB. For UPX on internal storage at least 16 MiB must remain free immediately after extraction. These checks apply to the [new command](#command). The original `v0.83b` tag retains its old thresholds.
 
 The installer downloads only the selected TAR to the temporary `uvpn083ram` RAM disk. After extraction and image verification the installer removes that disk and the archive. The container, settings and scripts remain on the selected drive.
 
@@ -261,10 +261,10 @@ MikroTik recommends fast external storage for containers. See [container storage
 For a new installation, paste the complete line including braces into **WinBox → New Terminal**. Check that `uvpn-menu-083.rsc` is free in Files. The installer creates the `universal-vpn` directory on the selected drive.
 
 ```routeros
-{ /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/d9e5aa27c591a3fc23e9b1c65e39cb86925a761f/scripts/install-latest.rsc" dst-path="uvpn-menu-083.rsc" check-certificate=yes; /import file-name="uvpn-menu-083.rsc" }
+{ /tool fetch url="https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/394cf6fc7750bd6915dd0f5994a65a48db6f9ff9/scripts/install-latest.rsc" dst-path="uvpn-menu-083.rsc" check-certificate=yes; /import file-name="uvpn-menu-083.rsc" }
 ```
 
-1. The [loader](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/d9e5aa27c591a3fc23e9b1c65e39cb86925a761f/scripts/install-latest.rsc) detects the architecture. At **Image**, enter `1` for Full or `2` for UPX. At **Disk number**, choose a drive by number. `Internal` appears first if it fits, followed by eligible writable ext4 drives using their RouterOS mount names, such as `usb1-part1`. Enter `0` or press Enter at either menu to cancel.
+1. The [loader](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/394cf6fc7750bd6915dd0f5994a65a48db6f9ff9/scripts/install-latest.rsc) detects the architecture. At **Image**, enter `1` for Full or `2` for UPX. At **Disk number**, choose a drive by number. `Internal` appears first if it fits, followed by eligible writable ext4 drives using their RouterOS mount names, such as `usb1-part1`. Enter `0` or press Enter at either menu to cancel.
 2. If the VETH subnet is in use, enter another address and prefix. A blank reply to the address prompt cancels setup. [VETH instructions](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/VETH-network#install).
 3. Wait for extraction, startup and the DNS check. Keep the drive connected and power on. The loader runs steps 01 and 02. If you already have the files, follow [manual installation](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation).
 
@@ -274,7 +274,7 @@ After the readiness checks, the installer enables client DNS redirection and the
 
 ### Wait for the installer report
 
-The loader checks sizes and SHA-256 values in GitHub metadata for the TAR and scripts 02–04. It verifies the size and SHA-512 of the new [script 01](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/0ea5a7a8db9137c10063ccb03d50b1a79d93d3f1/scripts/01-install.rsc) before import. Script 01 checks `image-id` after extraction. [Verify files on a computer](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#download).
+The loader checks sizes and SHA-256 values in GitHub metadata for the TAR and scripts 02–04. It verifies the size and SHA-512 of the new [script 01](https://raw.githubusercontent.com/golddragon1986-cyber/universal-vpn-core/f90aa58aad120fbb46fa50085d7dd2fd68b78cf1/scripts/01-install.rsc) before import. Script 01 checks `image-id` after extraction. [Verify files on a computer](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Manual-installation#download).
 
 | Message | Meaning |
 |---|---|

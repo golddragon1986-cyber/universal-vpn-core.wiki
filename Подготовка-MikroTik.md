@@ -64,7 +64,7 @@
 
 Сравните свободную ОЗУ (`free-memory`) с [замерами чистой установки](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#ram) и [оценкой по сценарию и числу активных устройств](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#ram-load).
 
-На обеих архитектурах установщик проверяет **100 МиБ для полного образа** или **50 МиБ для UPX** на диске. ОЗУ перед загрузкой — 96 МиБ для полного образа и ARMv7 UPX, 192 МиБ для ARM64 UPX. [Таблица требований](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#choose) · [Дополнительные клиенты](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#extra-clients).
+На обеих архитектурах установщик проверяет **100 МиБ для полного образа** или **50 МиБ для UPX** на диске. Перед загрузкой полного образа нужно 48 МиБ свободной ОЗУ на ARMv7 и 60 МиБ на ARM64. Для UPX нужно 100 и 120 МиБ соответственно. [Таблица требований](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#choose) · [Дополнительные клиенты](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#extra-clients).
 
 > **При установке на внешний накопитель** используйте ext4 и стабильное питание. После переподключения может измениться путь к тому. Перед запуском сверьте идентификатор (`fs-uuid`) и исходный каталог. [Проверка диска](https://github.com/golddragon1986-cyber/universal-vpn-core/wiki/Установка#storage).
 
